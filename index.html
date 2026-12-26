@@ -1,0 +1,2931 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>مساعدي — مهام ومواقع وفواتير العمل</title>
+  <meta name="description" content="مساعد عمل شخصي لإدارة المواقع والمهام اليومية والشهرية وملاحظات الشغل وفواتير الموردين بدون إنترنت." />
+  <meta id="themeColorMeta" name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="مساعدي" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <script src="./vendor/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f4f7f9;
+      --content: #ffffff;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --placeholder: #94a3b8;
+      --primary: #0f766e;
+      --primary-foreground: #ffffff;
+      --secondary: #e6f2f1;
+      --secondary-foreground: #115e59;
+      --accent: #0d9488;
+      --link: #0f766e;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #0284c7;
+      --chart-2: #059669;
+      --chart-3: #d97706;
+      --chart-4: #0d9488;
+      --chart-5: #dc2626;
+      --chart-6: #ca8a04;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html[data-theme="auto"] {
+        --background: #0b1220;
+        --content: #111a2e;
+        --card: #111a2e;
+        --card-border: #24324a;
+        --border: #24324a;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --primary: #14b8a6;
+        --primary-foreground: #042f2e;
+        --secondary: #1e2c44;
+        --secondary-foreground: #e2e8f0;
+        --accent: #2dd4bf;
+        --link: #2dd4bf;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --chart-1: #38bdf8;
+        --chart-2: #34d399;
+        --chart-3: #fbbf24;
+        --chart-4: #2dd4bf;
+        --chart-5: #f87171;
+        --chart-6: #facc15;
+      }
+    }
+
+    html[data-theme="dark"] {
+      --background: #0b1220;
+      --content: #111a2e;
+      --card: #111a2e;
+      --card-border: #24324a;
+      --border: #24324a;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #14b8a6;
+      --primary-foreground: #042f2e;
+      --secondary: #1e2c44;
+      --secondary-foreground: #e2e8f0;
+      --accent: #2dd4bf;
+      --link: #2dd4bf;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #38bdf8;
+      --chart-2: #34d399;
+      --chart-3: #fbbf24;
+      --chart-4: #2dd4bf;
+      --chart-5: #f87171;
+      --chart-6: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .progress-bar-fill {
+      transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ring-progress {
+      transition: stroke-dashoffset 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fade-in {
+      animation: fadeIn 180ms ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sheet-up {
+      animation: sheetUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim {
+      animation: toastIn 220ms ease-out;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .safe-pt {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+    }
+    .safe-pb {
+      padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+    }
+    .tint-warning { background: color-mix(in srgb, var(--warning) 15%, transparent); color: var(--warning); }
+    .tint-success { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); }
+    .tint-error { background: color-mix(in srgb, var(--error) 15%, transparent); color: var(--error); }
+    .tint-primary { background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); }
+    .nav-active-bg { background: color-mix(in srgb, var(--primary) 12%, transparent); }
+    .glass-bar { background: color-mix(in srgb, var(--background) 92%, transparent); }
+    .glass-nav { background: color-mix(in srgb, var(--card) 94%, transparent); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+
+  <!-- App Shell -->
+  <div id="app" class="max-w-2xl mx-auto min-h-screen flex flex-col relative pb-24">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 glass-bar backdrop-blur border-b border-[var(--border)] px-4 pb-3 safe-pt">
+      <div class="flex items-center justify-between gap-3">
+        <div class="min-w-0 flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 id="headerTitle" class="text-base font-bold leading-tight truncate text-[var(--foreground)]">مساعدي الشخصي</h1>
+            <p id="headerSubtitle" class="text-xs text-[var(--muted-foreground)] truncate mt-0.5"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnQuickAdd" type="button" onclick="openQuickAdd()" aria-label="إضافة سريعة"
+            class="h-9 px-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold flex items-center gap-1.5 active:scale-95 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+            </svg>
+            <span class="hidden sm:inline">إضافة</span>
+          </button>
+          <button type="button" onclick="openSettingsModal()" aria-label="الإعدادات والنسخ الاحتياطي"
+            class="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] flex items-center justify-center active:scale-95 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main id="mainContent" class="flex-1 px-4 py-4 space-y-4 min-w-0"></main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 glass-nav backdrop-blur border-t border-[var(--border)] safe-pb">
+      <div class="max-w-2xl mx-auto grid grid-cols-4 px-2 pt-1.5">
+        <button type="button" data-tab="overview" onclick="switchTab('overview')"
+          class="nav-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+          <span class="text-xs font-medium">الإنجاز</span>
+        </button>
+
+        <button type="button" data-tab="tasks" onclick="switchTab('tasks')"
+          class="nav-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span class="text-xs font-medium">المهام</span>
+        </button>
+
+        <button type="button" data-tab="sites" onclick="switchTab('sites')"
+          class="nav-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+          </svg>
+          <span class="text-xs font-medium">المواقع</span>
+        </button>
+
+        <button type="button" data-tab="notes" onclick="switchTab('notes')"
+          class="nav-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+          </svg>
+          <span class="text-xs font-medium">الملاحظات</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- Modal / Sheet Root -->
+  <div id="modalRoot" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div onclick="closeModal()" class="absolute inset-0 bg-black/50 backdrop-blur-[1px]"></div>
+    <div id="modalBox" class="relative w-full sm:max-w-lg max-h-[90vh] overflow-y-auto bg-[var(--card)] border-t sm:border border-[var(--border)] rounded-t-2xl sm:rounded-2xl p-5 shadow-2xl sheet-up"></div>
+  </div>
+
+  <!-- Hidden File Input for JSON Import -->
+  <input id="importFileInput" type="file" accept="application/json,.json" class="hidden" onchange="handleImportFile(event)" />
+
+  <!-- Toast Container -->
+  <div id="toastRoot" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-xl bg-[var(--foreground)] text-[var(--background)] text-xs font-medium shadow-lg whitespace-nowrap toast-anim"></div>
+
+  <script>
+    // =========================================================================
+    // Storage & State
+    // =========================================================================
+    const STORAGE_KEY = 'mohamed_work_assistant_v1';
+
+    const SITE_COLORS = [
+      { id: 'c1', label: 'أزرق', css: 'var(--chart-1)' },
+      { id: 'c2', label: 'أخضر', css: 'var(--chart-2)' },
+      { id: 'c3', label: 'برتقالي', css: 'var(--chart-3)' },
+      { id: 'c4', label: 'تركواز', css: 'var(--chart-4)' },
+      { id: 'c5', label: 'أحمر', css: 'var(--chart-5)' },
+      { id: 'c6', label: 'ذهبي', css: 'var(--chart-6)' },
+    ];
+
+    const PRIORITIES = {
+      normal: { label: 'عادي', badgeClass: 'bg-[var(--secondary)] text-[var(--secondary-foreground)]' },
+      high: { label: 'مهم', badgeClass: 'tint-warning' },
+      urgent: { label: 'عاجل', badgeClass: 'tint-error' },
+    };
+
+    const SUPPLIER_CATEGORIES = {
+      vegetables: { label: 'خضار وفواكه', color: 'var(--chart-2)' },
+      meat: { label: 'لحوم ودواجن', color: 'var(--chart-5)' },
+      dry: { label: 'مواد جافة', color: 'var(--chart-3)' },
+      dairy: { label: 'ألبان ومخبوزات', color: 'var(--chart-1)' },
+      packaging: { label: 'تغليف ومنظفات', color: 'var(--chart-4)' },
+      other: { label: 'أخرى', color: 'var(--chart-6)' },
+    };
+
+    function uid(prefix) {
+      return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function getDemoSuppliersAndInvoices() {
+      const today = todayKey();
+      const d = new Date();
+      const daysAgo = (n) => {
+        const x = new Date(d);
+        x.setDate(x.getDate() - n);
+        return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+      };
+      const now = new Date().toISOString();
+
+      const suppliers = [
+        { id: 'sup_veg_ruh', siteId: 'site_main', name: 'مورد خضار الرياض الطازجة', category: 'vegetables', code: 'V-101', phone: '0501234567', note: 'توريد يومي صباحاً' },
+        { id: 'sup_meat_ruh', siteId: 'site_main', name: 'مؤسسة لحوم ودواجن الجزيرة', category: 'meat', code: 'V-102', phone: '0557654321', note: 'يشترط إرفاق شهادة الذبح مع الفاتورة' },
+        { id: 'sup_dry_ruh', siteId: 'site_main', name: 'شركة المواد الجافة المتحدة', category: 'dry', code: 'V-103', phone: '0549876543', note: 'توريد أسبوعي كل أحد وأربعاء' },
+        { id: 'sup_veg_jed', siteId: 'site_jeddah', name: 'مورد خضار وفواكه جدة', category: 'vegetables', code: 'V-201', phone: '', note: '' },
+        { id: 'sup_dry_jed', siteId: 'site_jeddah', name: 'مستودع المواد الجافة - الغربية', category: 'dry', code: 'V-202', phone: '', note: '' },
+        { id: 'sup_meat_dmm', siteId: 'site_dammam', name: 'ملحمة ومورد لحوم الشرقية', category: 'meat', code: 'V-301', phone: '', note: '' },
+      ];
+
+      const invoices = [
+        { id: 'inv_1', siteId: 'site_main', supplierId: 'sup_veg_ruh', number: 'INV-2401', date: today, subtotal: 800, vat: 120, total: 920, status: 'pending', vatAuto: true, note: 'طماطم، خيار، بصل، بطاطس', refCode: 'ملف-خضار-01', hasAttachment: false, attachmentName: '', createdAt: now },
+        { id: 'inv_2', siteId: 'site_main', supplierId: 'sup_veg_ruh', number: 'INV-2388', date: daysAgo(2), subtotal: 650, vat: 97.5, total: 747.5, status: 'entered', vatAuto: true, note: 'توريد منتصف الأسبوع', refCode: 'OR-8841', hasAttachment: false, attachmentName: '', createdAt: now },
+        { id: 'inv_3', siteId: 'site_main', supplierId: 'sup_meat_ruh', number: 'INV-M-512', date: daysAgo(1), subtotal: 2400, vat: 360, total: 2760, status: 'entered', vatAuto: true, note: 'لحم نعيمي + صدور دجاج', refCode: 'OR-8849', hasAttachment: false, attachmentName: '', createdAt: now },
+        { id: 'inv_4', siteId: 'site_main', supplierId: 'sup_meat_ruh', number: 'INV-M-519', date: today, subtotal: 1500, vat: 225, total: 1725, status: 'pending', vatAuto: true, note: 'مراجعة الوزن قبل الترحيل', refCode: '', hasAttachment: false, attachmentName: '', createdAt: now },
+        { id: 'inv_5', siteId: 'site_main', supplierId: 'sup_dry_ruh', number: 'DR-904', date: daysAgo(3), subtotal: 3200, vat: 480, total: 3680, status: 'entered', vatAuto: true, note: 'أرز، زيت، سكر، دقيق', refCode: 'OR-8820', hasAttachment: false, attachmentName: '', createdAt: now },
+        { id: 'inv_6', siteId: 'site_jeddah', supplierId: 'sup_veg_jed', number: 'J-114', date: today, subtotal: 540, vat: 81, total: 621, status: 'pending', vatAuto: true, note: 'بانتظار توقيع أمين المستودع', refCode: '', hasAttachment: false, attachmentName: '', createdAt: now },
+        { id: 'inv_7', siteId: 'site_jeddah', supplierId: 'sup_dry_jed', number: 'JD-402', date: daysAgo(4), subtotal: 1900, vat: 285, total: 2185, status: 'entered', vatAuto: true, note: '', refCode: 'OR-8812', hasAttachment: false, attachmentName: '', createdAt: now },
+        { id: 'inv_8', siteId: 'site_dammam', supplierId: 'sup_meat_dmm', number: 'DM-77', date: daysAgo(1), subtotal: 1100, vat: 165, total: 1265, status: 'pending', vatAuto: true, note: '', refCode: '', hasAttachment: false, attachmentName: '', createdAt: now },
+      ];
+
+      return { suppliers, invoices };
+    }
+
+    function getDefaultState() {
+      const now = new Date().toISOString();
+      const demoSup = getDemoSuppliersAndInvoices();
+      return {
+        isDemo: true,
+        userName: 'محمد الجمال',
+        lastDailyReset: todayKey(),
+        lastMonthlyReset: monthKey(),
+        sites: [
+          {
+            id: 'site_main',
+            name: 'الفرع الرئيسي - الرياض',
+            code: 'RUH-01',
+            desc: 'إدخال الفواتير والقيود اليومية ومطابقة Oracle',
+            color: 'c1',
+          },
+          {
+            id: 'site_jeddah',
+            name: 'موقع مستودع جدة',
+            code: 'JED-02',
+            desc: 'أذون الصرف والإضافة ومتابعة الموردين',
+            color: 'c2',
+          },
+          {
+            id: 'site_dammam',
+            name: 'موقع مشروع الدمام',
+            code: 'DMM-03',
+            desc: 'تجميع المصروفات ومراجعة العهد الشهرية',
+            color: 'c3',
+          },
+        ],
+        tasks: [
+          { id: 't1', siteId: 'site_main', title: 'إدخال فواتير المشتريات اليومية على Oracle', frequency: 'daily', priority: 'urgent', done: true, note: 'التأكد من رقم الفاتورة الضريبية قبل الترحيل', createdAt: now },
+          { id: 't2', siteId: 'site_main', title: 'مراجعة إشعارات البنك ومطابقتها مع الشيت', frequency: 'daily', priority: 'high', done: true, note: '', createdAt: now },
+          { id: 't3', siteId: 'site_main', title: 'تحديث تقرير الإدخالات اليومية وإرساله للمدير', frequency: 'daily', priority: 'normal', done: false, note: 'قبل نهاية الدوام بنصف ساعة', createdAt: now },
+          { id: 't4', siteId: 'site_main', title: 'إقفال ومراجعة قيود نهاية الشهر (GL)', frequency: 'monthly', priority: 'urgent', done: false, note: '', createdAt: now },
+          { id: 't5', siteId: 'site_main', title: 'تجهيز ملف ضريبة القيمة المضافة VAT للمراجعة', frequency: 'monthly', priority: 'high', done: true, note: 'مطابقة فواتير المبيعات والمشتريات', createdAt: now },
+
+          { id: 't6', siteId: 'site_jeddah', title: 'تسجيل أذون الاستلام والصرف من المستودع', frequency: 'daily', priority: 'high', done: true, note: '', createdAt: now },
+          { id: 't7', siteId: 'site_jeddah', title: 'مراجعة الفواتير المعلقة مع مسؤول الموقع', frequency: 'daily', priority: 'normal', done: false, note: '', createdAt: now },
+          { id: 't8', siteId: 'site_jeddah', title: 'مطابقة أرصدة الموردين الشهرية', frequency: 'monthly', priority: 'high', done: false, note: '', createdAt: now },
+          { id: 't9', siteId: 'site_jeddah', title: 'جرد وتسوية فروق الأصناف على Oracle', frequency: 'monthly', priority: 'normal', done: false, note: '', createdAt: now },
+
+          { id: 't10', siteId: 'site_dammam', title: 'إدخال فواتير العهد والمصروفات اليومية', frequency: 'daily', priority: 'normal', done: false, note: '', createdAt: now },
+          { id: 't11', siteId: 'site_dammam', title: 'استلام كشف حضور ومستحقات المقاولين', frequency: 'monthly', priority: 'high', done: true, note: '', createdAt: now },
+          { id: 't12', siteId: 'site_dammam', title: 'مراجعة ميزان المراجعة الخاص بمشروع الدمام', frequency: 'monthly', priority: 'urgent', done: false, note: '', createdAt: now },
+        ],
+        notes: [
+          {
+            id: 'n1',
+            siteId: 'site_main',
+            title: 'خطوات سريعة لإدخال فاتورة مورد على Oracle',
+            body: '1. التأكد من رقم المورد والفرع\n2. مطابقة تاريخ الفاتورة مع المستند الأصلي\n3. مراجعة نسبة ضريبة القيمة المضافة 15%\n4. حفظ ثم التحقق من عدم وجود Hold قبل الاعتماد.',
+            pinned: true,
+            updatedAt: now,
+          },
+          {
+            id: 'n2',
+            siteId: 'general',
+            title: 'معادلة Excel لاكتشاف الفواتير المكررة',
+            body: 'استخدم: =COUNTIF($A$2:$A$500, A2)>1 في عمود مساعد أو Conditional Formatting > Highlight Duplicate Values قبل الرفع على النظام.',
+            pinned: true,
+            updatedAt: now,
+          },
+          {
+            id: 'n3',
+            siteId: 'site_jeddah',
+            title: 'نقطة متابعة مع مستودع جدة',
+            body: 'طلب إرسال صور سندات الاستلام موقعة يومياً الساعة 2 ظهراً لتفادي تأخير الإدخال.',
+            pinned: false,
+            updatedAt: now,
+          },
+        ],
+        suppliers: demoSup.suppliers,
+        invoices: demoSup.invoices,
+      };
+    }
+
+    // ---- IndexedDB Image Store (with in-memory fallback) ----
+    const IDB_NAME = 'mohamed_assistant_files_v1';
+    const IDB_STORE = 'invoice_images';
+    const memImages = new Map();
+
+    function openImageDB() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) return resolve(null);
+        try {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+    }
+
+    async function saveInvoiceImage(invoiceId, dataUrl) {
+      memImages.set(invoiceId, dataUrl);
+      const db = await openImageDB();
+      if (!db) return false;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(dataUrl, invoiceId);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch {
+          resolve(false);
+        }
+      });
+    }
+
+    async function getInvoiceImage(invoiceId) {
+      if (memImages.has(invoiceId)) return memImages.get(invoiceId);
+      const db = await openImageDB();
+      if (!db) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(invoiceId);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+    }
+
+    async function deleteInvoiceImage(invoiceId) {
+      memImages.delete(invoiceId);
+      const db = await openImageDB();
+      if (!db) return;
+      try {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(invoiceId);
+      } catch {}
+    }
+
+    async function clearAllInvoiceImages() {
+      memImages.clear();
+      const db = await openImageDB();
+      if (!db) return;
+      try {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).clear();
+      } catch {}
+    }
+
+    function compressImageFile(file, maxSide = 1000, quality = 0.65) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxSide || height > maxSide) {
+              const ratio = Math.min(maxSide / width, maxSide / height);
+              width = Math.round(width * ratio);
+              height = Math.round(height * ratio);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = String(reader.result);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function monthKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function formatArabicDate() {
+      try {
+        return new Date().toLocaleDateString('ar-EG', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        });
+      } catch {
+        return todayKey();
+      }
+    }
+
+    function formatShortDate(iso) {
+      if (!iso) return '';
+      try {
+        return new Date(iso).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
+      } catch {
+        return '';
+      }
+    }
+
+    function formatInvoiceDate(dateStr) {
+      if (!dateStr) return '';
+      try {
+        const parts = String(dateStr).split('-');
+        if (parts.length === 3) {
+          const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          return dt.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+        return dateStr;
+      } catch {
+        return dateStr;
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.sites) || !Array.isArray(parsed.tasks) || !Array.isArray(parsed.notes)) {
+          return getDefaultState();
+        }
+        // Migrate older saved state cleanly
+        if (!Array.isArray(parsed.suppliers) || !Array.isArray(parsed.invoices)) {
+          if (parsed.isDemo) {
+            const demo = getDemoSuppliersAndInvoices();
+            parsed.suppliers = demo.suppliers.filter((s) => parsed.sites.some((x) => x.id === s.siteId));
+            parsed.invoices = demo.invoices.filter((i) => parsed.suppliers.some((s) => s.id === i.supplierId));
+          } else {
+            parsed.suppliers = [];
+            parsed.invoices = [];
+          }
+        }
+        return parsed;
+      } catch {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        showToast('تعذّر الحفظ المحلي في المتصفح');
+      }
+    }
+
+    let state = loadState();
+
+    // UI navigation & filters
+    let ui = {
+      tab: 'overview',              // 'overview' | 'tasks' | 'sites' | 'notes'
+      selectedSiteId: null,         // detail view inside 'sites' tab
+      taskFreq: 'daily',            // 'daily' | 'monthly' | 'all'
+      taskSiteFilter: 'all',        // 'all' | siteId
+      taskStatusFilter: 'all',      // 'all' | 'pending' | 'done'
+      noteSiteFilter: 'all',        // 'all' | 'general' | siteId
+      noteSearch: '',
+      siteDetailTab: 'daily',       // 'daily' | 'monthly' | 'suppliers' | 'notes'
+      siteSupplierFilter: 'all',    // 'all' | supplierId
+      siteInvoiceStatus: 'all',     // 'all' | 'pending' | 'entered'
+      siteInvoiceSearch: '',
+    };
+
+    // =========================================================================
+    // Helpers
+    // =========================================================================
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getSite(id) {
+      return state.sites.find((s) => s.id === id) || null;
+    }
+
+    function getSupplier(id) {
+      return (state.suppliers || []).find((s) => s.id === id) || null;
+    }
+
+    function getCategoryMeta(catId) {
+      return SUPPLIER_CATEGORIES[catId] || SUPPLIER_CATEGORIES.other;
+    }
+
+    function pendingInvoicesLabel(n) {
+      if (n === 1) return 'فاتورة معلقة';
+      if (n === 2) return 'فاتورتان معلقتان';
+      if (n >= 3 && n <= 10) return `${n} فواتير معلقة`;
+      return `${n} فاتورة معلقة`;
+    }
+
+    function formatSAR(amount) {
+      const n = Number(amount) || 0;
+      return n.toLocaleString('en-US', { minimumFractionDigits: n % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 }) + ' ر.س';
+    }
+
+    function getSupplierStats(supplierId) {
+      const invs = (state.invoices || []).filter((i) => i.supplierId === supplierId);
+      const entered = invs.filter((i) => i.status === 'entered');
+      const pending = invs.filter((i) => i.status !== 'entered');
+      const totalAmount = invs.reduce((s, i) => s + (Number(i.total) || 0), 0);
+      const pendingAmount = pending.reduce((s, i) => s + (Number(i.total) || 0), 0);
+      return {
+        totalInvoices: invs.length,
+        enteredCount: entered.length,
+        pendingCount: pending.length,
+        totalAmount,
+        pendingAmount,
+      };
+    }
+
+    function getSiteInvoiceStats(siteId) {
+      const suppliersCount = (state.suppliers || []).filter((s) => s.siteId === siteId).length;
+      const invs = (state.invoices || []).filter((i) => i.siteId === siteId);
+      const entered = invs.filter((i) => i.status === 'entered');
+      const pending = invs.filter((i) => i.status !== 'entered');
+      const totalAmount = invs.reduce((s, i) => s + (Number(i.total) || 0), 0);
+      const enteredAmount = entered.reduce((s, i) => s + (Number(i.total) || 0), 0);
+      const pendingAmount = pending.reduce((s, i) => s + (Number(i.total) || 0), 0);
+      return {
+        suppliersCount,
+        totalInvoices: invs.length,
+        enteredCount: entered.length,
+        pendingCount: pending.length,
+        totalAmount,
+        enteredAmount,
+        pendingAmount,
+      };
+    }
+
+    function getColorCss(colorId) {
+      const found = SITE_COLORS.find((c) => c.id === colorId);
+      return found ? found.css : 'var(--primary)';
+    }
+
+    function calcStats(tasks) {
+      const total = tasks.length;
+      const done = tasks.filter((t) => t.done).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      return { total, done, remaining: total - done, pct };
+    }
+
+    function getSiteStats(siteId) {
+      const siteTasks = state.tasks.filter((t) => t.siteId === siteId);
+      const daily = calcStats(siteTasks.filter((t) => t.frequency === 'daily'));
+      const monthly = calcStats(siteTasks.filter((t) => t.frequency === 'monthly'));
+      const all = calcStats(siteTasks);
+      const notesCount = state.notes.filter((n) => n.siteId === siteId).length;
+      const inv = getSiteInvoiceStats(siteId);
+      return { daily, monthly, all, notesCount, inv };
+    }
+
+    function getGlobalStats() {
+      const daily = calcStats(state.tasks.filter((t) => t.frequency === 'daily'));
+      const monthly = calcStats(state.tasks.filter((t) => t.frequency === 'monthly'));
+      const all = calcStats(state.tasks);
+      return { daily, monthly, all, sitesCount: state.sites.length, notesCount: state.notes.length };
+    }
+
+    function pctTone(pct, total) {
+      if (total === 0) return 'var(--muted-foreground)';
+      if (pct >= 80) return 'var(--success)';
+      if (pct >= 40) return 'var(--warning)';
+      return 'var(--error)';
+    }
+
+    function ringSvg(pct, size, stroke, color) {
+      const r = (size - stroke) / 2;
+      const c = 2 * Math.PI * r;
+      const offset = c - (Math.max(0, Math.min(100, pct)) / 100) * c;
+      return `
+        <div class="relative inline-flex items-center justify-center shrink-0" style="width:${size}px;height:${size}px;">
+          <svg width="${size}" height="${size}" class="-rotate-90">
+            <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--border)" stroke-width="${stroke}" />
+            <circle class="ring-progress" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}"
+              stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${offset}" />
+          </svg>
+          <span class="absolute text-xs font-bold tabular-nums text-[var(--foreground)]">${pct}%</span>
+        </div>`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastRoot');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    // =========================================================================
+    // Navigation & Render
+    // =========================================================================
+    function switchTab(tab, opts = {}) {
+      ui.tab = tab;
+      if (opts.siteId !== undefined) {
+        ui.selectedSiteId = opts.siteId;
+      } else if (tab !== 'sites') {
+        ui.selectedSiteId = null;
+      }
+      if (opts.taskSiteFilter !== undefined) ui.taskSiteFilter = opts.taskSiteFilter;
+      if (opts.taskFreq !== undefined) ui.taskFreq = opts.taskFreq;
+      if (opts.noteSiteFilter !== undefined) ui.noteSiteFilter = opts.noteSiteFilter;
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function openSiteDetail(siteId, innerTab = 'daily', supplierId = 'all') {
+      ui.tab = 'sites';
+      ui.selectedSiteId = siteId;
+      ui.siteDetailTab = innerTab;
+      ui.siteSupplierFilter = supplierId;
+      ui.siteInvoiceStatus = 'all';
+      ui.siteInvoiceSearch = '';
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function updateNav() {
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.tab === ui.tab;
+        btn.classList.toggle('text-[var(--primary)]', active);
+        btn.classList.toggle('nav-active-bg', active);
+        btn.classList.toggle('text-[var(--muted-foreground)]', !active);
+      });
+
+      const titleEl = document.getElementById('headerTitle');
+      const subEl = document.getElementById('headerSubtitle');
+      const site = ui.selectedSiteId ? getSite(ui.selectedSiteId) : null;
+
+      if (ui.tab === 'overview') {
+        titleEl.textContent = state.userName ? `أهلاً ${state.userName}` : 'مساعدي الشخصي';
+        subEl.textContent = formatArabicDate();
+      } else if (ui.tab === 'tasks') {
+        titleEl.textContent = 'المهام اليومية والشهرية';
+        const s = ui.taskSiteFilter !== 'all' ? getSite(ui.taskSiteFilter) : null;
+        subEl.textContent = s ? `الموقع: ${s.name}` : 'جميع المواقع المسئول عنها';
+      } else if (ui.tab === 'sites') {
+        if (site) {
+          titleEl.textContent = site.name;
+          subEl.textContent = site.code ? `كود الموقع: ${site.code}` : 'تفاصيل مهام وإنجاز الموقع';
+        } else {
+          titleEl.textContent = 'المواقع المسئول عنها';
+          subEl.textContent = `${state.sites.length} مواقع مسجلة`;
+        }
+      } else if (ui.tab === 'notes') {
+        titleEl.textContent = 'ملاحظاتي';
+        subEl.textContent = `${state.notes.length} ملاحظات محفوظة`;
+      }
+    }
+
+    function render() {
+      updateNav();
+      const root = document.getElementById('mainContent');
+      if (ui.tab === 'overview') root.innerHTML = renderOverview();
+      else if (ui.tab === 'tasks') root.innerHTML = renderTasks();
+      else if (ui.tab === 'sites') root.innerHTML = ui.selectedSiteId ? renderSiteDetail(ui.selectedSiteId) : renderSites();
+      else if (ui.tab === 'notes') root.innerHTML = renderNotes();
+    }
+
+    // =========================================================================
+    // View: Overview (الإنجاز)
+    // =========================================================================
+    function renderOverview() {
+      const g = getGlobalStats();
+      const pendingDaily = state.tasks.filter((t) => t.frequency === 'daily' && !t.done).slice(0, 4);
+
+      const demoBanner = state.isDemo ? `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs">
+          <span class="min-w-0">دي بيانات تجريبية لتجربة التطبيق — تقدر تعدّلها أو تبدأ من الصفر.</span>
+          <button type="button" onclick="confirmClearDemo()" class="shrink-0 font-bold text-[var(--primary)] underline">ابدأ فاضي</button>
+        </div>` : '';
+
+      const sitesHtml = state.sites.length === 0 ? `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center space-y-2">
+          <p class="text-sm font-semibold">لسه مفيش مواقع مضافة</p>
+          <p class="text-xs text-[var(--muted-foreground)]">أضف أول موقع عشان تتابع مهامه ونسبة الإنجاز فيه.</p>
+          <button type="button" onclick="openSiteModal()" class="mt-2 px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">إضافة موقع جديد</button>
+        </div>` : state.sites.map((site) => {
+        const st = getSiteStats(site.id);
+        const color = getColorCss(site.color);
+        return `
+          <div onclick="openSiteDetail('${site.id}')" role="button" tabindex="0"
+            class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 cursor-pointer active:scale-[0.99] transition hover:border-[var(--primary)]/50 space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-3 h-3 rounded-full shrink-0" style="background:${color}"></span>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold truncate">${esc(site.name)}</div>
+                  <div class="text-xs text-[var(--muted-foreground)] truncate">
+                    ${site.code ? '<bdi dir="ltr">' + esc(site.code) + '</bdi> • ' : ''}<bdi>${st.all.done} من ${st.all.total} مهام منجزة</bdi>
+                  </div>
+                </div>
+              </div>
+              ${ringSvg(st.all.pct, 48, 5, st.all.total ? color : 'var(--border)')}
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-[var(--muted-foreground)]">يومي</span>
+                  <span class="font-semibold tabular-nums">${st.daily.done}/${st.daily.total} (${st.daily.pct}%)</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+                  <div class="h-full rounded-full progress-bar-fill" style="width:${st.daily.pct}%;background:${pctTone(st.daily.pct, st.daily.total)}"></div>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-[var(--muted-foreground)]">شهري</span>
+                  <span class="font-semibold tabular-nums">${st.monthly.done}/${st.monthly.total} (${st.monthly.pct}%)</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+                  <div class="h-full rounded-full progress-bar-fill" style="width:${st.monthly.pct}%;background:${pctTone(st.monthly.pct, st.monthly.total)}"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-xs">
+              <span class="text-[var(--muted-foreground)]">
+                الموردين: <strong class="text-[var(--foreground)] tabular-nums">${st.inv.suppliersCount}</strong> • الفواتير: <strong class="text-[var(--foreground)] tabular-nums">${st.inv.totalInvoices}</strong>
+              </span>
+              <button type="button" onclick="event.stopPropagation();openSiteDetail('${site.id}','suppliers')"
+                class="font-semibold px-2 py-0.5 rounded-lg transition ${st.inv.pendingCount > 0 ? 'tint-warning' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">
+                ${st.inv.pendingCount > 0 ? `${pendingInvoicesLabel(st.inv.pendingCount)}` : 'عرض الفواتير'}
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      const pendingHtml = pendingDaily.length === 0 ? `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 text-center text-xs text-[var(--muted-foreground)]">
+          ${g.daily.total === 0 ? 'مفيش مهام يومية حالياً. اضغط "إضافة" لإضافة أول مهمة.' : 'ممتاز! أنجزت جميع المهام اليومية.'}
+        </div>` : `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl divide-y divide-[var(--border)] overflow-hidden">
+          ${pendingDaily.map((t) => renderTaskRow(t, true)).join('')}
+        </div>`;
+
+      return `
+        <div class="space-y-4 fade-in">
+          ${renderInstallBanner()}
+          ${demoBanner}
+
+          <!-- Overall Achievement Hero Card -->
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
+            <div class="flex items-center justify-between gap-4">
+              <div class="space-y-1 min-w-0">
+                <span class="text-xs font-medium text-[var(--muted-foreground)]">مقدار الإنجاز الكلي</span>
+                <div class="text-2xl font-extrabold tabular-nums text-[var(--foreground)]">${g.all.pct}%</div>
+                <p class="text-xs text-[var(--muted-foreground)]">
+                  أنجزت <strong class="text-[var(--foreground)] tabular-nums">${g.all.done}</strong> من أصل <strong class="text-[var(--foreground)] tabular-nums">${g.all.total}</strong> مهمة عبر ${g.sitesCount} مواقع
+                </p>
+              </div>
+              ${ringSvg(g.all.pct, 76, 7, pctTone(g.all.pct, g.all.total))}
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="switchTab('tasks', { taskFreq: 'daily', taskSiteFilter: 'all' })"
+                class="text-right p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5 active:scale-[0.98] transition">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-[var(--foreground)]">المهام اليومية</span>
+                  <span class="tabular-nums font-bold" style="color:${pctTone(g.daily.pct, g.daily.total)}">${g.daily.pct}%</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+                  <div class="h-full rounded-full progress-bar-fill" style="width:${g.daily.pct}%;background:${pctTone(g.daily.pct, g.daily.total)}"></div>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${g.daily.done} منجزة • ${g.daily.remaining} متبقية</div>
+              </button>
+
+              <button type="button" onclick="switchTab('tasks', { taskFreq: 'monthly', taskSiteFilter: 'all' })"
+                class="text-right p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5 active:scale-[0.98] transition">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-[var(--foreground)]">المهام الشهرية</span>
+                  <span class="tabular-nums font-bold" style="color:${pctTone(g.monthly.pct, g.monthly.total)}">${g.monthly.pct}%</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+                  <div class="h-full rounded-full progress-bar-fill" style="width:${g.monthly.pct}%;background:${pctTone(g.monthly.pct, g.monthly.total)}"></div>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${g.monthly.done} منجزة • ${g.monthly.remaining} متبقية</div>
+              </button>
+            </div>
+          </section>
+
+          <!-- Achievement Per Site -->
+          <section class="space-y-2.5">
+            <div class="flex items-center justify-between px-0.5">
+              <h2 class="text-sm font-bold">إنجاز كل موقع</h2>
+              <button type="button" onclick="openSiteModal()" class="text-xs font-semibold text-[var(--primary)]">+ موقع جديد</button>
+            </div>
+            <div class="space-y-2.5">${sitesHtml}</div>
+          </section>
+
+          <!-- Remaining Today Quick List -->
+          <section class="space-y-2.5">
+            <div class="flex items-center justify-between px-0.5">
+              <h2 class="text-sm font-bold">متبقي اليوم</h2>
+              <button type="button" onclick="switchTab('tasks', { taskFreq: 'daily', taskSiteFilter: 'all' })" class="text-xs font-semibold text-[var(--primary)]">عرض الكل</button>
+            </div>
+            ${pendingHtml}
+          </section>
+        </div>`;
+    }
+
+    // =========================================================================
+    // View: Tasks (المهام)
+    // =========================================================================
+    function getFilteredTasks() {
+      return state.tasks.filter((t) => {
+        if (ui.taskFreq !== 'all' && t.frequency !== ui.taskFreq) return false;
+        if (ui.taskSiteFilter !== 'all' && t.siteId !== ui.taskSiteFilter) return false;
+        if (ui.taskStatusFilter === 'pending' && t.done) return false;
+        if (ui.taskStatusFilter === 'done' && !t.done) return false;
+        return true;
+      }).sort((a, b) => {
+        if (a.done !== b.done) return a.done ? 1 : -1;
+        const pOrder = { urgent: 0, high: 1, normal: 2 };
+        return (pOrder[a.priority] ?? 2) - (pOrder[b.priority] ?? 2);
+      });
+    }
+
+    function renderTasks() {
+      const scopedByFreqAndSite = state.tasks.filter((t) => {
+        if (ui.taskFreq !== 'all' && t.frequency !== ui.taskFreq) return false;
+        if (ui.taskSiteFilter !== 'all' && t.siteId !== ui.taskSiteFilter) return false;
+        return true;
+      });
+      const st = calcStats(scopedByFreqAndSite);
+      const list = getFilteredTasks();
+
+      const freqTabs = [
+        { id: 'daily', label: 'يومية' },
+        { id: 'monthly', label: 'شهرية' },
+        { id: 'all', label: 'الكل' },
+      ];
+
+      const statusTabs = [
+        { id: 'all', label: 'الكل' },
+        { id: 'pending', label: 'متبقية' },
+        { id: 'done', label: 'منجزة' },
+      ];
+
+      return `
+        <div class="space-y-3.5 fade-in">
+          <!-- Frequency Switcher -->
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+            ${freqTabs.map((f) => {
+              const active = ui.taskFreq === f.id;
+              return `<button type="button" onclick="ui.taskFreq='${f.id}';render()"
+                class="py-2 rounded-xl text-xs font-bold transition ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
+                ${f.label}
+              </button>`;
+            }).join('')}
+          </div>
+
+          <!-- Horizontal Site Filter Pills -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" onclick="ui.taskSiteFilter='all';render()"
+              class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${ui.taskSiteFilter === 'all' ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]' : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)]'}">
+              جميع المواقع
+            </button>
+            ${state.sites.map((s) => {
+              const active = ui.taskSiteFilter === s.id;
+              const col = getColorCss(s.color);
+              return `<button type="button" onclick="ui.taskSiteFilter='${s.id}';render()"
+                class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border flex items-center gap-1.5 transition ${active ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]' : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)]'}">
+                <span class="w-2 h-2 rounded-full" style="background:${col}"></span>
+                ${esc(s.name)}
+              </button>`;
+            }).join('')}
+          </div>
+
+          <!-- Progress Strip for Current Filter -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold">الإنجاز: <span class="tabular-nums">${st.done} / ${st.total}</span> (${st.pct}%)</span>
+              <div class="flex items-center gap-1">
+                ${ui.taskFreq !== 'monthly' ? `<button type="button" onclick="confirmResetTasks('daily')" class="text-xs text-[var(--primary)] font-semibold px-2 py-0.5 rounded-lg hover:bg-[var(--primary)]/10">يوم جديد</button>` : ''}
+                ${ui.taskFreq === 'monthly' ? `<button type="button" onclick="confirmResetTasks('monthly')" class="text-xs text-[var(--primary)] font-semibold px-2 py-0.5 rounded-lg hover:bg-[var(--primary)]/10">شهر جديد</button>` : ''}
+              </div>
+            </div>
+            <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden">
+              <div class="h-full rounded-full progress-bar-fill" style="width:${st.pct}%;background:${pctTone(st.pct, st.total)}"></div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div class="flex items-center gap-1.5">
+                ${statusTabs.map((s) => `
+                  <button type="button" onclick="ui.taskStatusFilter='${s.id}';render()"
+                    class="px-2.5 py-1 rounded-lg text-xs font-medium transition ${ui.taskStatusFilter === s.id ? 'bg-[var(--secondary)] text-[var(--foreground)] font-semibold' : 'text-[var(--muted-foreground)]'}">
+                    ${s.label}
+                  </button>`).join('')}
+              </div>
+              <button type="button" onclick="openTaskModal(null, { frequency: ui.taskFreq === 'all' ? 'daily' : ui.taskFreq, siteId: ui.taskSiteFilter === 'all' ? (state.sites[0]?.id || '') : ui.taskSiteFilter })"
+                class="text-xs font-bold text-[var(--primary)] shrink-0">+ إضافة مهمة</button>
+            </div>
+          </div>
+
+          <!-- Task List -->
+          ${list.length === 0 ? `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 text-center space-y-2">
+              <p class="text-sm font-semibold">لا توجد مهام مطابقة</p>
+              <p class="text-xs text-[var(--muted-foreground)]">جرّب تغيير الفلتر أو أضف مهمة جديدة.</p>
+              <button type="button" onclick="openTaskModal(null, { frequency: ui.taskFreq === 'all' ? 'daily' : ui.taskFreq, siteId: ui.taskSiteFilter === 'all' ? (state.sites[0]?.id || '') : ui.taskSiteFilter })"
+                class="mt-1 px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">إضافة مهمة</button>
+            </div>
+          ` : `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl divide-y divide-[var(--border)] overflow-hidden">
+              ${list.map((t) => renderTaskRow(t, ui.taskSiteFilter === 'all')).join('')}
+            </div>
+          `}
+        </div>`;
+    }
+
+    function renderTaskRow(task, showSite) {
+      const site = getSite(task.siteId);
+      const pr = PRIORITIES[task.priority] || PRIORITIES.normal;
+      const freqLabel = task.frequency === 'daily' ? 'يومية' : 'شهرية';
+
+      return `
+        <div class="flex items-start gap-3 px-3.5 py-3 transition ${task.done ? 'opacity-65' : ''}">
+          <button type="button" onclick="toggleTask('${task.id}')" aria-label="تبديل حالة المهمة"
+            class="mt-0.5 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition active:scale-90"
+            style="${task.done ? 'background:var(--success);border-color:var(--success);color:var(--primary-foreground)' : 'border-color:var(--muted-foreground)'}">
+            ${task.done ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : ''}
+          </button>
+
+          <div class="flex-1 min-w-0 cursor-pointer" onclick="openTaskModal('${task.id}')">
+            <div class="text-sm font-medium leading-snug ${task.done ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${esc(task.title)}</div>
+            ${task.note ? `<p class="text-xs text-[var(--muted-foreground)] mt-0.5 line-clamp-2">${esc(task.note)}</p>` : ''}
+            <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+              ${showSite && site ? `
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--foreground)]">
+                  <span class="w-1.5 h-1.5 rounded-full" style="background:${getColorCss(site.color)}"></span>
+                  ${esc(site.name)}
+                </span>` : ''}
+              <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs">${freqLabel}</span>
+              ${task.priority !== 'normal' ? `<span class="px-2 py-0.5 rounded-full text-xs font-medium ${pr.badgeClass}">${pr.label}</span>` : ''}
+            </div>
+          </div>
+
+          <button type="button" onclick="openTaskModal('${task.id}')" aria-label="تعديل المهمة"
+            class="w-7 h-7 rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--secondary)] flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/>
+            </svg>
+          </button>
+        </div>`;
+    }
+
+    // =========================================================================
+    // View: Sites (المواقع) & Site Detail
+    // =========================================================================
+    function renderSites() {
+      return `
+        <div class="space-y-3.5 fade-in">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs text-[var(--muted-foreground)]">اضغط على أي موقع لعرض مهامه ومورديه وفواتيره وملاحظاته.</p>
+            <button type="button" onclick="openSiteModal()"
+              class="shrink-0 px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">
+              + موقع
+            </button>
+          </div>
+
+          ${state.sites.length === 0 ? `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 text-center space-y-2">
+              <p class="text-sm font-semibold">لم تُضف مواقع بعد</p>
+              <p class="text-xs text-[var(--muted-foreground)]">أضف الفروع أو المشاريع اللي مسئول عنها لتنظيم المهام وفواتير الموردين لكل موقع.</p>
+              <button type="button" onclick="openSiteModal()" class="mt-2 px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">إضافة أول موقع</button>
+            </div>
+          ` : `
+            <div class="space-y-3">
+              ${state.sites.map((site) => {
+                const st = getSiteStats(site.id);
+                const col = getColorCss(site.color);
+                return `
+                  <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+                    <div class="flex items-start justify-between gap-3">
+                      <div onclick="openSiteDetail('${site.id}')" class="flex items-start gap-2.5 min-w-0 flex-1 cursor-pointer">
+                        <span class="w-3.5 h-3.5 rounded-full mt-1 shrink-0" style="background:${col}"></span>
+                        <div class="min-w-0">
+                          <h3 class="text-sm font-bold truncate">${esc(site.name)}</h3>
+                          ${site.code ? `<span class="text-xs text-[var(--muted-foreground)]">${esc(site.code)}</span>` : ''}
+                          ${site.desc ? `<p class="text-xs text-[var(--muted-foreground)] mt-0.5 line-clamp-2">${esc(site.desc)}</p>` : ''}
+                        </div>
+                      </div>
+                      <button type="button" onclick="openSiteModal('${site.id}')" aria-label="تعديل الموقع"
+                        class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] shrink-0">
+                        تعديل
+                      </button>
+                    </div>
+
+                    <div onclick="openSiteDetail('${site.id}')" class="cursor-pointer grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                      <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center">
+                        <div class="text-xs text-[var(--muted-foreground)]">يومية</div>
+                        <div class="text-sm font-bold tabular-nums mt-0.5" style="color:${pctTone(st.daily.pct, st.daily.total)}">${st.daily.pct}%</div>
+                        <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${st.daily.done}/${st.daily.total}</div>
+                      </div>
+                      <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center">
+                        <div class="text-xs text-[var(--muted-foreground)]">شهرية</div>
+                        <div class="text-sm font-bold tabular-nums mt-0.5" style="color:${pctTone(st.monthly.pct, st.monthly.total)}">${st.monthly.pct}%</div>
+                        <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${st.monthly.done}/${st.monthly.total}</div>
+                      </div>
+                      <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center">
+                        <div class="text-xs text-[var(--muted-foreground)]">الموردين</div>
+                        <div class="text-sm font-bold tabular-nums mt-0.5">${st.inv.suppliersCount}</div>
+                        <div class="text-xs tabular-nums ${st.inv.pendingCount > 0 ? 'text-[var(--warning)] font-semibold' : 'text-[var(--muted-foreground)]'}">${st.inv.pendingCount > 0 ? `${st.inv.pendingCount} معلقة` : `${st.inv.totalInvoices} فاتورة`}</div>
+                      </div>
+                      <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center">
+                        <div class="text-xs text-[var(--muted-foreground)]">ملاحظات</div>
+                        <div class="text-sm font-bold tabular-nums mt-0.5">${st.notesCount}</div>
+                        <div class="text-xs text-[var(--muted-foreground)]">محفوظة</div>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                      <button type="button" onclick="openSiteDetail('${site.id}','daily')"
+                        class="py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold">
+                        المهام والملاحظات
+                      </button>
+                      <button type="button" onclick="openSiteDetail('${site.id}','suppliers')"
+                        class="py-2 rounded-xl tint-primary text-xs font-bold">
+                        الموردين والفواتير
+                      </button>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          `}
+        </div>`;
+    }
+
+    function renderSiteDetail(siteId) {
+      const site = getSite(siteId);
+      if (!site) {
+        ui.selectedSiteId = null;
+        return renderSites();
+      }
+      const st = getSiteStats(siteId);
+      const col = getColorCss(site.color);
+      const innerTab = ui.siteDetailTab;
+
+      const dailyTasks = state.tasks.filter((t) => t.siteId === siteId && t.frequency === 'daily');
+      const monthlyTasks = state.tasks.filter((t) => t.siteId === siteId && t.frequency === 'monthly');
+      const siteSuppliers = (state.suppliers || []).filter((s) => s.siteId === siteId);
+      const siteNotes = state.notes.filter((n) => n.siteId === siteId).sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+      let innerHtml = '';
+      if (innerTab === 'daily' || innerTab === 'monthly') {
+        const list = (innerTab === 'daily' ? dailyTasks : monthlyTasks)
+          .sort((a, b) => (a.done === b.done ? 0 : a.done ? 1 : -1));
+        innerHtml = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">
+              ${innerTab === 'daily' ? 'المهام اليومية للموقع' : 'المهام الشهرية للموقع'}
+            </span>
+            <button type="button" onclick="openTaskModal(null, { siteId: '${site.id}', frequency: '${innerTab}' })"
+              class="text-xs font-bold text-[var(--primary)]">+ إضافة مهمة</button>
+          </div>
+          ${list.length === 0 ? `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center text-xs text-[var(--muted-foreground)]">
+              لا توجد مهام ${innerTab === 'daily' ? 'يومية' : 'شهرية'} لهذا الموقع بعد.
+            </div>
+          ` : `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl divide-y divide-[var(--border)] overflow-hidden">
+              ${list.map((t) => renderTaskRow(t, false)).join('')}
+            </div>
+          `}`;
+      } else if (innerTab === 'suppliers') {
+        innerHtml = renderSiteSuppliersSection(siteId, site, siteSuppliers);
+      } else {
+        innerHtml = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">ملاحظات الموقع</span>
+            <button type="button" onclick="openNoteModal(null, { siteId: '${site.id}' })"
+              class="text-xs font-bold text-[var(--primary)]">+ إضافة ملاحظة</button>
+          </div>
+          ${siteNotes.length === 0 ? `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center text-xs text-[var(--muted-foreground)]">
+              لا توجد ملاحظات مسجلة لهذا الموقع بعد.
+            </div>
+          ` : `
+            <div class="space-y-2.5">${siteNotes.map(renderNoteCard).join('')}</div>
+          `}`;
+      }
+
+      return `
+        <div class="space-y-4 fade-in">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="ui.selectedSiteId=null;render()"
+              class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--primary)]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+              كل المواقع
+            </button>
+            <button type="button" onclick="openSiteModal('${site.id}')"
+              class="px-3 py-1 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-semibold">تعديل الموقع</button>
+          </div>
+
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="min-w-0 space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full shrink-0" style="background:${col}"></span>
+                  <h2 class="text-base font-bold truncate">${esc(site.name)}</h2>
+                </div>
+                ${site.desc ? `<p class="text-xs text-[var(--muted-foreground)]">${esc(site.desc)}</p>` : ''}
+              </div>
+              ${ringSvg(st.all.pct, 62, 6, st.all.total ? col : 'var(--border)')}
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs">
+                  <span class="text-[var(--muted-foreground)]">إنجاز يومي</span>
+                  <span class="font-bold tabular-nums">${st.daily.done}/${st.daily.total} (${st.daily.pct}%)</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+                  <div class="h-full rounded-full progress-bar-fill" style="width:${st.daily.pct}%;background:${pctTone(st.daily.pct, st.daily.total)}"></div>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs">
+                  <span class="text-[var(--muted-foreground)]">إنجاز شهري</span>
+                  <span class="font-bold tabular-nums">${st.monthly.done}/${st.monthly.total} (${st.monthly.pct}%)</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+                  <div class="h-full rounded-full progress-bar-fill" style="width:${st.monthly.pct}%;background:${pctTone(st.monthly.pct, st.monthly.total)}"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+            <button type="button" onclick="ui.siteDetailTab='daily';render()"
+              class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center leading-tight transition ${innerTab === 'daily' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
+              <span class="text-xs font-bold">يومية</span>
+              <span class="text-xs tabular-nums opacity-80">${dailyTasks.length}</span>
+            </button>
+            <button type="button" onclick="ui.siteDetailTab='monthly';render()"
+              class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center leading-tight transition ${innerTab === 'monthly' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
+              <span class="text-xs font-bold">شهرية</span>
+              <span class="text-xs tabular-nums opacity-80">${monthlyTasks.length}</span>
+            </button>
+            <button type="button" onclick="ui.siteDetailTab='suppliers';render()"
+              class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center leading-tight transition ${innerTab === 'suppliers' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
+              <span class="text-xs font-bold">الموردين</span>
+              <span class="text-xs tabular-nums opacity-80">${siteSuppliers.length}</span>
+            </button>
+            <button type="button" onclick="ui.siteDetailTab='notes';render()"
+              class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center leading-tight transition ${innerTab === 'notes' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
+              <span class="text-xs font-bold">ملاحظات</span>
+              <span class="text-xs tabular-nums opacity-80">${siteNotes.length}</span>
+            </button>
+          </div>
+
+          <div class="space-y-3">${innerHtml}</div>
+        </div>`;
+    }
+
+    function getFilteredSiteInvoices(siteId) {
+      const q = (ui.siteInvoiceSearch || '').trim().toLowerCase();
+      return (state.invoices || []).filter((inv) => {
+        if (inv.siteId !== siteId) return false;
+        if (ui.siteSupplierFilter !== 'all' && inv.supplierId !== ui.siteSupplierFilter) return false;
+        if (ui.siteInvoiceStatus === 'pending' && inv.status === 'entered') return false;
+        if (ui.siteInvoiceStatus === 'entered' && inv.status !== 'entered') return false;
+        if (q) {
+          const sup = getSupplier(inv.supplierId);
+          const hay = [inv.number, inv.note, inv.refCode, sup ? sup.name : ''].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => {
+        if ((a.date || '') !== (b.date || '')) return (b.date || '').localeCompare(a.date || '');
+        return (b.createdAt || '').localeCompare(a.createdAt || '');
+      });
+    }
+
+    function renderSiteSuppliersSection(siteId, site, siteSuppliers) {
+      // Ensure filter refers to valid supplier in this site
+      if (ui.siteSupplierFilter !== 'all' && !siteSuppliers.some((s) => s.id === ui.siteSupplierFilter)) {
+        ui.siteSupplierFilter = 'all';
+      }
+      const invStats = getSiteInvoiceStats(siteId);
+      const enteredPct = invStats.totalInvoices ? Math.round((invStats.enteredCount / invStats.totalInvoices) * 100) : 0;
+      const visibleSuppliers = ui.siteSupplierFilter === 'all'
+        ? siteSuppliers
+        : siteSuppliers.filter((s) => s.id === ui.siteSupplierFilter);
+      const filteredInvoices = getFilteredSiteInvoices(siteId);
+
+      const statusTabs = [
+        { id: 'all', label: 'الكل' },
+        { id: 'pending', label: 'معلقة' },
+        { id: 'entered', label: 'أُدخلت على Oracle' },
+      ];
+
+      return `
+        <div class="space-y-3">
+          <!-- Site Invoices Summary -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-0.5 min-w-0">
+                <div class="text-xs text-[var(--muted-foreground)]">إجمالي فواتير الموقع (شامل الضريبة)</div>
+                <div class="text-lg font-extrabold tabular-nums text-[var(--foreground)]">${formatSAR(invStats.totalAmount)}</div>
+              </div>
+              <button type="button" onclick="exportSiteInvoicesCSV('${siteId}')"
+                class="shrink-0 h-8 px-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold text-[var(--foreground)] flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+                </svg>
+                Excel CSV
+              </button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">الموردين</div>
+                <div class="text-sm font-bold tabular-nums">${invStats.suppliersCount}</div>
+              </div>
+              <div class="p-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">على Oracle</div>
+                <div class="text-sm font-bold tabular-nums text-[var(--success)]">${invStats.enteredCount}/${invStats.totalInvoices}</div>
+              </div>
+              <div class="p-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">معلقة</div>
+                <div class="text-sm font-bold tabular-nums ${invStats.pendingCount > 0 ? 'text-[var(--warning)]' : 'text-[var(--muted-foreground)]'}">${invStats.pendingCount}</div>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+                <span>نسبة إدخال الفواتير على Oracle</span>
+                <span class="font-bold tabular-nums text-[var(--foreground)]">${enteredPct}%</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+                <div class="h-full rounded-full progress-bar-fill" style="width:${enteredPct}%;background:${pctTone(enteredPct, invStats.totalInvoices)}"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Supplier Filter Chips -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" onclick="ui.siteSupplierFilter='all';render()"
+              class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${ui.siteSupplierFilter === 'all' ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]' : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)]'}">
+              كل الموردين
+            </button>
+            ${siteSuppliers.map((sup) => {
+              const cat = getCategoryMeta(sup.category);
+              const sst = getSupplierStats(sup.id);
+              const active = ui.siteSupplierFilter === sup.id;
+              return `
+                <button type="button" onclick="ui.siteSupplierFilter='${sup.id}';render()"
+                  class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border flex items-center gap-1.5 transition ${active ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]' : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)]'}">
+                  <span class="w-2 h-2 rounded-full" style="background:${cat.color}"></span>
+                  ${esc(sup.name)}
+                  ${sst.pendingCount > 0 ? `<span class="px-1.5 rounded-full text-xs font-bold tint-warning tabular-nums">${sst.pendingCount}</span>` : ''}
+                </button>`;
+            }).join('')}
+            <button type="button" onclick="openSupplierModal(null, '${siteId}')"
+              class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border border-dashed border-[var(--primary)] text-[var(--primary)]">
+              + مورد جديد
+            </button>
+          </div>
+
+          <!-- Suppliers Cards -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between px-0.5">
+              <h3 class="text-xs font-bold text-[var(--muted-foreground)]">
+                ${ui.siteSupplierFilter === 'all' ? 'قائمة موردي الموقع' : 'بيانات المورد المختار'}
+              </h3>
+              <button type="button" onclick="openSupplierModal(null, '${siteId}')" class="text-xs font-bold text-[var(--primary)]">+ إضافة مورد</button>
+            </div>
+
+            ${siteSuppliers.length === 0 ? `
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center space-y-2">
+                <p class="text-sm font-semibold">لسه مفيش موردين لهذا الموقع</p>
+                <p class="text-xs text-[var(--muted-foreground)]">أضف مورد خضار، لحوم، مواد جافة أو أي مورد عشان تسجّل وتحفظ فواتيره هنا.</p>
+                <button type="button" onclick="openSupplierModal(null, '${siteId}')"
+                  class="mt-1 px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">إضافة أول مورد</button>
+              </div>
+            ` : `
+              <div class="space-y-2">
+                ${visibleSuppliers.map((sup) => {
+                  const cat = getCategoryMeta(sup.category);
+                  const sst = getSupplierStats(sup.id);
+                  return `
+                    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2.5">
+                      <div class="flex items-start justify-between gap-2">
+                        <div onclick="ui.siteSupplierFilter='${ui.siteSupplierFilter === sup.id ? 'all' : sup.id}';render()" class="min-w-0 flex-1 cursor-pointer space-y-1">
+                          <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-sm font-bold text-[var(--foreground)]">${esc(sup.name)}</span>
+                            <span class="px-2 py-0.5 rounded-full text-xs font-medium" style="background:color-mix(in srgb, ${cat.color} 15%, transparent);color:${cat.color}">
+                              ${esc(cat.label)}
+                            </span>
+                          </div>
+                          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-[var(--muted-foreground)]">
+                            ${sup.code ? `<span>كود: <strong class="text-[var(--foreground)]">${esc(sup.code)}</strong></span>` : ''}
+                            ${sup.phone ? `<span dir="ltr">${esc(sup.phone)}</span>` : ''}
+                            ${sup.note ? `<span class="truncate">${esc(sup.note)}</span>` : ''}
+                          </div>
+                        </div>
+                        <button type="button" onclick="openSupplierModal('${sup.id}')"
+                          class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] shrink-0">
+                          تعديل
+                        </button>
+                      </div>
+
+                      <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-xs">
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                          <span class="tabular-nums font-bold text-[var(--foreground)]">${formatSAR(sst.totalAmount)}</span>
+                          <span class="text-[var(--muted-foreground)] tabular-nums">${sst.totalInvoices} فواتير</span>
+                          ${sst.pendingCount > 0
+                            ? `<span class="text-[var(--warning)] font-semibold tabular-nums">(${sst.pendingCount} معلقة)</span>`
+                            : sst.totalInvoices > 0 ? `<span class="text-[var(--success)] font-semibold">الكل مُدخل</span>` : ''}
+                        </div>
+                        <button type="button" onclick="openInvoiceModal(null, { siteId: '${siteId}', supplierId: '${sup.id}' })"
+                          class="shrink-0 px-2.5 py-1 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">
+                          + فاتورة
+                        </button>
+                      </div>
+                    </div>`;
+                }).join('')}
+              </div>
+            `}
+          </div>
+
+          <!-- Invoices List -->
+          ${siteSuppliers.length > 0 ? `
+            <div class="space-y-2.5 pt-1">
+              <div class="flex items-center justify-between gap-2 px-0.5">
+                <h3 class="text-xs font-bold text-[var(--muted-foreground)]">سجل الفواتير (${filteredInvoices.length})</h3>
+                <button type="button" onclick="openInvoiceModal(null, { siteId: '${siteId}', supplierId: '${ui.siteSupplierFilter === 'all' ? siteSuppliers[0].id : ui.siteSupplierFilter}' })"
+                  class="text-xs font-bold text-[var(--primary)]">+ تسجيل فاتورة</button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <div class="relative flex-1 min-w-0">
+                  <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute top-1/2 -translate-y-1/2 right-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                  </svg>
+                  <input id="siteInvoiceSearchInput" type="search" value="${esc(ui.siteInvoiceSearch)}" oninput="onSiteInvoiceSearch('${siteId}', this.value)"
+                    placeholder="ابحث برقم الفاتورة أو الملاحظة أو المرجع..."
+                    class="w-full h-9 pr-9 pl-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                ${statusTabs.map((st) => `
+                  <button type="button" onclick="ui.siteInvoiceStatus='${st.id}';render()"
+                    class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium transition ${ui.siteInvoiceStatus === st.id ? 'bg-[var(--secondary)] text-[var(--foreground)] font-bold' : 'text-[var(--muted-foreground)]'}">
+                    ${st.label}
+                  </button>`).join('')}
+              </div>
+
+              <div id="siteInvoicesList">
+                ${renderInvoicesListMarkup(filteredInvoices)}
+              </div>
+            </div>
+          ` : ''}
+        </div>`;
+    }
+
+    function renderInvoicesListMarkup(list) {
+      if (list.length === 0) {
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center text-xs text-[var(--muted-foreground)]">
+            لا توجد فواتير مطابقة للبحث أو الفلتر الحالي.
+          </div>`;
+      }
+      return `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl divide-y divide-[var(--border)] overflow-hidden">
+          ${list.map((inv) => renderInvoiceRow(inv, ui.siteSupplierFilter === 'all')).join('')}
+        </div>`;
+    }
+
+    function renderInvoiceRow(inv, showSupplier) {
+      const sup = getSupplier(inv.supplierId);
+      const cat = sup ? getCategoryMeta(sup.category) : getCategoryMeta('other');
+      const isEntered = inv.status === 'entered';
+      return `
+        <div class="flex items-start gap-3 px-3.5 py-3">
+          <button type="button" onclick="toggleInvoiceStatus('${inv.id}')" aria-label="تبديل حالة الإدخال على Oracle"
+            title="${isEntered ? 'تم الإدخال على Oracle' : 'اضغط لتحديد أنه تم إدخالها على Oracle'}"
+            class="mt-0.5 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition active:scale-90"
+            style="${isEntered ? 'background:var(--success);border-color:var(--success);color:var(--primary-foreground)' : 'border-color:var(--warning)'}">
+            ${isEntered ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : ''}
+          </button>
+
+          <div class="flex-1 min-w-0 space-y-1 cursor-pointer" onclick="openInvoiceModal('${inv.id}')">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-sm font-bold tabular-nums text-[var(--foreground)]">#${esc(inv.number)}</span>
+                <span class="text-xs text-[var(--muted-foreground)] mr-1.5">${formatInvoiceDate(inv.date)}</span>
+              </div>
+              <div class="text-left shrink-0">
+                <div class="text-sm font-extrabold tabular-nums text-[var(--foreground)]">${formatSAR(inv.total)}</div>
+                ${Number(inv.vat) > 0 ? `<div class="text-xs text-[var(--muted-foreground)] tabular-nums">شامل ضريبة ${Number(inv.vat).toFixed(2).replace(/\.00$/, '')}</div>` : ''}
+              </div>
+            </div>
+
+            ${inv.note ? `<p class="text-xs text-[var(--muted-foreground)] line-clamp-2">${esc(inv.note)}</p>` : ''}
+
+            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+              ${showSupplier && sup ? `
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-xs">
+                  <span class="w-1.5 h-1.5 rounded-full" style="background:${cat.color}"></span>
+                  ${esc(sup.name)}
+                </span>` : ''}
+              <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${isEntered ? 'tint-success' : 'tint-warning'}">
+                ${isEntered ? 'مُدخلة على Oracle' : 'معلقة'}
+              </span>
+              ${inv.refCode ? `<span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs">مرجع: ${esc(inv.refCode)}</span>` : ''}
+              ${inv.hasAttachment ? `
+                <button type="button" onclick="event.stopPropagation();openAttachmentPreview('${inv.id}')"
+                  class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full tint-primary text-xs font-semibold">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                  صورة الفاتورة
+                </button>` : ''}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function onSiteInvoiceSearch(siteId, val) {
+      ui.siteInvoiceSearch = val;
+      const box = document.getElementById('siteInvoicesList');
+      if (box) {
+        box.innerHTML = renderInvoicesListMarkup(getFilteredSiteInvoices(siteId));
+      }
+    }
+
+    function toggleInvoiceStatus(id) {
+      const inv = (state.invoices || []).find((i) => i.id === id);
+      if (!inv) return;
+      inv.status = inv.status === 'entered' ? 'pending' : 'entered';
+      saveState();
+      render();
+      showToast(inv.status === 'entered' ? 'تم تسجيل الفاتورة كمُدخلة على Oracle' : 'تمت إعادة الفاتورة لحالة معلقة');
+    }
+
+    function csvCell(val) {
+      const s = String(val ?? '').replace(/"/g, '""');
+      return `"${s}"`;
+    }
+
+    function exportSiteInvoicesCSV(siteId) {
+      const site = getSite(siteId);
+      const list = (state.invoices || []).filter((i) => i.siteId === siteId);
+      if (list.length === 0) {
+        showToast('لا توجد فواتير للتصدير في هذا الموقع');
+        return;
+      }
+      const headers = ['الموقع', 'المورد', 'التصنيف', 'كود المورد', 'رقم الفاتورة', 'التاريخ', 'قبل الضريبة', 'الضريبة VAT', 'الإجمالي', 'الحالة على Oracle', 'مرجع / أرشيف', 'ملاحظة'];
+      const rows = list.map((inv) => {
+        const sup = getSupplier(inv.supplierId);
+        const cat = sup ? getCategoryMeta(sup.category).label : '';
+        return [
+          site ? site.name : '',
+          sup ? sup.name : '',
+          cat,
+          sup ? (sup.code || '') : '',
+          inv.number,
+          inv.date,
+          inv.subtotal ?? inv.total,
+          inv.vat ?? 0,
+          inv.total,
+          inv.status === 'entered' ? 'تم الإدخال' : 'معلقة',
+          inv.refCode || '',
+          inv.note || '',
+        ].map(csvCell).join(',');
+      });
+      const csv = '\uFEFF' + [headers.map(csvCell).join(','), ...rows].join('\n');
+      try {
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `invoices-${site?.code || siteId}-${todayKey()}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('تم تصدير الفواتير لملف Excel CSV');
+      } catch {
+        showToast('تعذّر تصدير الملف');
+      }
+    }
+
+    // =========================================================================
+    // View: Notes (الملاحظات)
+    // =========================================================================
+    function renderNotes() {
+      const q = ui.noteSearch.trim().toLowerCase();
+      const filtered = state.notes.filter((n) => {
+        if (ui.noteSiteFilter !== 'all' && n.siteId !== ui.noteSiteFilter) return false;
+        if (q) {
+          const hay = (n.title + ' ' + n.body).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => {
+        if ((a.pinned ? 1 : 0) !== (b.pinned ? 1 : 0)) return b.pinned ? 1 : -1;
+        return (b.updatedAt || '').localeCompare(a.updatedAt || '');
+      });
+
+      return `
+        <div class="space-y-3.5 fade-in">
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1 min-w-0">
+              <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute top-1/2 -translate-y-1/2 right-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+              </svg>
+              <input id="noteSearchInput" type="search" value="${esc(ui.noteSearch)}" oninput="onNoteSearch(this.value)"
+                placeholder="ابحث في الملاحظات (مثلاً Oracle أو Excel)..."
+                class="w-full h-10 pr-9 pl-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+            <button type="button" onclick="openNoteModal(null, { siteId: ui.noteSiteFilter === 'all' ? 'general' : ui.noteSiteFilter })"
+              class="h-10 px-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold shrink-0">+ ملاحظة</button>
+          </div>
+
+          <!-- Filter pills -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" onclick="ui.noteSiteFilter='all';render()"
+              class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${ui.noteSiteFilter === 'all' ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]' : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)]'}">
+              الكل
+            </button>
+            <button type="button" onclick="ui.noteSiteFilter='general';render()"
+              class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${ui.noteSiteFilter === 'general' ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]' : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)]'}">
+              عام / Oracle
+            </button>
+            ${state.sites.map((s) => `
+              <button type="button" onclick="ui.noteSiteFilter='${s.id}';render()"
+                class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border flex items-center gap-1.5 transition ${ui.noteSiteFilter === s.id ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]' : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)]'}">
+                <span class="w-2 h-2 rounded-full" style="background:${getColorCss(s.color)}"></span>
+                ${esc(s.name)}
+              </button>`).join('')}
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 text-center space-y-2">
+              <p class="text-sm font-semibold">لا توجد ملاحظات</p>
+              <p class="text-xs text-[var(--muted-foreground)]">سجّل ملاحظات شغلك أو خطوات Oracle عشان ترجع لها في أي وقت.</p>
+              <button type="button" onclick="openNoteModal()" class="mt-1 px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">إضافة ملاحظة</button>
+            </div>
+          ` : `
+            <div id="notesList" class="space-y-2.5">${filtered.map(renderNoteCard).join('')}</div>
+          `}
+        </div>`;
+    }
+
+    function onNoteSearch(val) {
+      ui.noteSearch = val;
+      const root = document.getElementById('notesList');
+      const q = val.trim().toLowerCase();
+      const filtered = state.notes.filter((n) => {
+        if (ui.noteSiteFilter !== 'all' && n.siteId !== ui.noteSiteFilter) return false;
+        if (q && !(n.title + ' ' + n.body).toLowerCase().includes(q)) return false;
+        return true;
+      }).sort((a, b) => ((b.pinned ? 1 : 0) - (a.pinned ? 1 : 0)) || (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+
+      if (root) {
+        root.innerHTML = filtered.length
+          ? filtered.map(renderNoteCard).join('')
+          : `<div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center text-xs text-[var(--muted-foreground)]">لا توجد نتائج مطابقة للبحث.</div>`;
+      } else {
+        render();
+        const input = document.getElementById('noteSearchInput');
+        if (input) { input.focus(); input.setSelectionRange(val.length, val.length); }
+      }
+    }
+
+    function renderNoteCard(note) {
+      const site = note.siteId !== 'general' ? getSite(note.siteId) : null;
+      return `
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <h3 onclick="openNoteModal('${note.id}')" class="text-sm font-bold leading-snug cursor-pointer flex-1 min-w-0">${esc(note.title)}</h3>
+            <button type="button" onclick="togglePinNote('${note.id}')" aria-label="تثبيت الملاحظة"
+              class="px-2 py-0.5 rounded-lg text-xs font-medium shrink-0 border transition ${note.pinned ? 'tint-primary border-[var(--primary)]/30' : 'text-[var(--muted-foreground)] border-[var(--border)]'}">
+              ${note.pinned ? 'مثبتة' : 'تثبيت'}
+            </button>
+          </div>
+          <p onclick="openNoteModal('${note.id}')" class="text-xs text-[var(--muted-foreground)] whitespace-pre-line leading-relaxed cursor-pointer line-clamp-4">${esc(note.body)}</p>
+          <div class="flex items-center justify-between gap-2 pt-1 text-xs text-[var(--muted-foreground)]">
+            <div class="flex items-center gap-1.5 min-w-0">
+              ${site ? `
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] truncate">
+                  <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${getColorCss(site.color)}"></span>
+                  ${esc(site.name)}
+                </span>
+              ` : `<span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">عام / Oracle</span>`}
+              <span class="shrink-0">${formatShortDate(note.updatedAt)}</span>
+            </div>
+            <button type="button" onclick="openNoteModal('${note.id}')" class="text-[var(--primary)] font-semibold shrink-0">تعديل</button>
+          </div>
+        </article>`;
+    }
+
+    // =========================================================================
+    // Actions
+    // =========================================================================
+    function toggleTask(id) {
+      const task = state.tasks.find((t) => t.id === id);
+      if (!task) return;
+      task.done = !task.done;
+      saveState();
+      render();
+      showToast(task.done ? 'تم تسجيل المهمة كمنجزة' : 'تمت إعادة فتح المهمة');
+    }
+
+    function togglePinNote(id) {
+      const note = state.notes.find((n) => n.id === id);
+      if (!note) return;
+      note.pinned = !note.pinned;
+      saveState();
+      render();
+      showToast(note.pinned ? 'تم تثبيت الملاحظة' : 'تم إلغاء التثبيت');
+    }
+
+    // =========================================================================
+    // Modal Helpers
+    // =========================================================================
+    function openModal(html) {
+      document.getElementById('modalBox').innerHTML = html;
+      document.getElementById('modalRoot').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modalRoot').classList.add('hidden');
+      document.getElementById('modalBox').innerHTML = '';
+    }
+
+    function openQuickAdd() {
+      const defaultSite = ui.selectedSiteId || (ui.taskSiteFilter !== 'all' ? ui.taskSiteFilter : state.sites[0]?.id || '');
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold">إضافة جديدة</h2>
+            <button type="button" onclick="closeModal()" class="text-xs text-[var(--muted-foreground)] px-2 py-1">إغلاق</button>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5">
+            <button type="button" onclick="openInvoiceModal(null, { siteId: '${defaultSite}' })"
+              class="flex items-center justify-between p-3.5 rounded-xl bg-[var(--background)] border border-[var(--primary)]/40 text-right active:scale-[0.99] transition">
+              <div>
+                <div class="text-sm font-bold text-[var(--primary)]">فاتورة مورد جديدة</div>
+                <div class="text-xs text-[var(--muted-foreground)]">تسجيل فاتورة وحساب الضريبة 15% وإرفاق صورتها</div>
+              </div>
+              <span class="text-[var(--primary)] font-bold text-lg">+</span>
+            </button>
+            <button type="button" onclick="openSupplierModal(null, '${defaultSite}')"
+              class="flex items-center justify-between p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-right active:scale-[0.99] transition">
+              <div>
+                <div class="text-sm font-bold">مورد جديد للموقع</div>
+                <div class="text-xs text-[var(--muted-foreground)]">خضار، لحوم، مواد جافة أو أي مورد</div>
+              </div>
+              <span class="text-[var(--primary)] font-bold text-lg">+</span>
+            </button>
+            <button type="button" onclick="openTaskModal(null, { frequency: 'daily', siteId: '${defaultSite}' })"
+              class="flex items-center justify-between p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-right active:scale-[0.99] transition">
+              <div>
+                <div class="text-sm font-bold">مهمة يومية</div>
+                <div class="text-xs text-[var(--muted-foreground)]">مرتبطة بموقع وتُتابع يومياً</div>
+              </div>
+              <span class="text-[var(--primary)] font-bold text-lg">+</span>
+            </button>
+            <button type="button" onclick="openTaskModal(null, { frequency: 'monthly', siteId: '${defaultSite}' })"
+              class="flex items-center justify-between p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-right active:scale-[0.99] transition">
+              <div>
+                <div class="text-sm font-bold">مهمة شهرية</div>
+                <div class="text-xs text-[var(--muted-foreground)]">مطابقات، إقفال، تقارير نهاية الشهر</div>
+              </div>
+              <span class="text-[var(--primary)] font-bold text-lg">+</span>
+            </button>
+            <button type="button" onclick="openNoteModal(null, { siteId: '${ui.selectedSiteId || 'general'}' })"
+              class="flex items-center justify-between p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-right active:scale-[0.99] transition">
+              <div>
+                <div class="text-sm font-bold">ملاحظة سريعة</div>
+                <div class="text-xs text-[var(--muted-foreground)]">خطوات Oracle، تذكير، أو رقم مرجعي</div>
+              </div>
+              <span class="text-[var(--primary)] font-bold text-lg">+</span>
+            </button>
+            <button type="button" onclick="openSiteModal()"
+              class="flex items-center justify-between p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-right active:scale-[0.99] transition">
+              <div>
+                <div class="text-sm font-bold">موقع جديد</div>
+                <div class="text-xs text-[var(--muted-foreground)]">إضافة فرع أو مشروع مسئول عنه</div>
+              </div>
+              <span class="text-[var(--primary)] font-bold text-lg">+</span>
+            </button>
+          </div>
+        </div>`);
+    }
+
+    // ---- Supplier Modal ----
+    function openSupplierModal(supplierId = null, defaultSiteId = '') {
+      if (state.sites.length === 0) {
+        openSiteModal(null, 'أضف أول موقع أولاً عشان تربط المورد به:');
+        return;
+      }
+      const existing = supplierId ? getSupplier(supplierId) : null;
+      const siteId = existing ? existing.siteId : (defaultSiteId || ui.selectedSiteId || state.sites[0].id);
+      const name = existing ? existing.name : '';
+      const category = existing ? existing.category : 'vegetables';
+      const code = existing ? (existing.code || '') : '';
+      const phone = existing ? (existing.phone || '') : '';
+      const note = existing ? (existing.note || '') : '';
+
+      openModal(`
+        <form onsubmit="submitSupplierForm(event, '${existing ? existing.id : ''}')" class="space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold">${existing ? 'تعديل المورد' : 'مورد جديد'}</h2>
+            <button type="button" onclick="closeModal()" class="text-xs text-[var(--muted-foreground)] px-2 py-1">إلغاء</button>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-[var(--muted-foreground)]">اسم المورد</label>
+            <input name="name" required value="${esc(name)}" placeholder="مثال: مورد خضار وفواكه الرياض"
+              class="w-full h-10 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-[var(--muted-foreground)]">الموقع</label>
+              <select name="siteId" class="w-full h-10 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]">
+                ${state.sites.map((s) => `<option value="${s.id}" ${s.id === siteId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-[var(--muted-foreground)]">التصنيف</label>
+              <select name="category" class="w-full h-10 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]">
+                ${Object.entries(SUPPLIER_CATEGORIES).map(([k, v]) => `<option value="${k}" ${k === category ? 'selected' : ''}>${esc(v.label)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-[var(--muted-foreground)]">كود المورد على Oracle (اختياري)</label>
+              <input name="code" value="${esc(code)}" placeholder="مثال: V-101"
+                class="w-full h-10 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-[var(--muted-foreground)]">رقم التواصل (اختياري)</label>
+              <input name="phone" dir="ltr" value="${esc(phone)}" placeholder="05xxxxxxxx"
+                class="w-full h-10 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm text-right focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-[var(--muted-foreground)]">ملاحظة عن المورد (اختياري)</label>
+            <input name="note" value="${esc(note)}" placeholder="مثال: التوريد يومي صباحاً / شروط الدفع"
+              class="w-full h-10 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="submit" class="flex-1 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold">
+              ${existing ? 'حفظ التعديلات' : 'إضافة المورد'}
+            </button>
+            ${existing ? `
+              <button type="button" onclick="confirmDeleteSupplier('${existing.id}')"
+                class="h-10 px-4 rounded-xl tint-error text-xs font-bold">حذف</button>
+            ` : ''}
+          </div>
+        </form>`);
+    }
+
+    function submitSupplierForm(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = String(fd.get('name') || '').trim();
+      if (!name) return;
+      const siteId = String(fd.get('siteId'));
+      const category = String(fd.get('category') || 'other');
+      const code = String(fd.get('code') || '').trim();
+      const phone = String(fd.get('phone') || '').trim();
+      const note = String(fd.get('note') || '').trim();
+
+      if (!Array.isArray(state.suppliers)) state.suppliers = [];
+
+      if (id) {
+        const sup = getSupplier(id);
+        if (sup) {
+          const oldSite = sup.siteId;
+          sup.name = name; sup.siteId = siteId; sup.category = category; sup.code = code; sup.phone = phone; sup.note = note;
+          if (oldSite !== siteId) {
+            (state.invoices || []).forEach((inv) => { if (inv.supplierId === id) inv.siteId = siteId; });
+          }
+        }
+        showToast('تم تعديل بيانات المورد');
+      } else {
+        const newSup = { id: uid('sup'), siteId, name, category, code, phone, note };
+        state.suppliers.push(newSup);
+        ui.siteSupplierFilter = newSup.id;
+        showToast('تمت إضافة المورد');
+      }
+      state.isDemo = false;
+      saveState();
+      closeModal();
+      render();
+    }
+
+    function confirmDeleteSupplier(supplierId) {
+      const sup = getSupplier(supplierId);
+      if (!sup) return;
+      const invCount = (state.invoices || []).filter((i) => i.supplierId === supplierId).length;
+      openModal(`
+        <div class="space-y-4">
+          <h2 class="text-base font-bold text-[var(--error)]">حذف المورد "${esc(sup.name)}"؟</h2>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            سيتم حذف المورد وجميع الفواتير المسجلة تحته (${invCount} فواتير).
+          </p>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="deleteSupplier('${supplierId}')" class="flex-1 h-10 rounded-xl bg-[var(--error)] text-[var(--primary-foreground)] text-sm font-bold">نعم، احذف المورد</button>
+            <button type="button" onclick="closeModal()" class="h-10 px-4 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold">إلغاء</button>
+          </div>
+        </div>`);
+    }
+
+    function deleteSupplier(supplierId) {
+      const toDelete = (state.invoices || []).filter((i) => i.supplierId === supplierId);
+      toDelete.forEach((i) => { if (i.hasAttachment) deleteInvoiceImage(i.id); });
+      state.suppliers = (state.suppliers || []).filter((s) => s.id !== supplierId);
+      state.invoices = (state.invoices || []).filter((i) => i.supplierId !== supplierId);
+      if (ui.siteSupplierFilter === supplierId) ui.siteSupplierFilter = 'all';
+      saveState();
+      closeModal();
+      render();
+      showToast('تم حذف المورد وفواتيره');
+    }
+
+    // ---- Invoice Modal ----
+    let pendingInvoiceAttachment = { changed: false, dataUrl: null, name: '' };
+
+    function openInvoiceModal(invoiceId = null, defaults = {}) {
+      if (state.sites.length === 0) {
+        openSiteModal(null, 'أضف أول موقع أولاً عشان تسجّل فواتير الموردين:');
+        return;
+      }
+      const existing = invoiceId ? (state.invoices || []).find((i) => i.id === invoiceId) : null;
+      const siteId = existing ? existing.siteId : (defaults.siteId || ui.selectedSiteId || state.sites[0].id);
+      const siteSuppliers = (state.suppliers || []).filter((s) => s.siteId === siteId);
+
+      if (!existing && siteSuppliers.length === 0 && defaults.siteId) {
+        openSupplierModal(null, siteId);
+        showToast('أضف أول مورد للموقع أولاً');
+        return;
+      }
+
+      const supplierId = existing ? existing.supplierId : (defaults.supplierId && siteSuppliers.some((s) => s.id === defaults.supplierId) ? defaults.supplierId : (siteSuppliers[0]?.id || ''));
+      const number = existing ? existing.number : '';
+      const date = existing ? existing.date : todayKey();
+      const subtotal = existing ? (existing.subtotal ?? existing.total ?? '') : '';
+      const vatAuto = existing ? (existing.vatAuto !== false) : true;
+      const vat = existing ? (existing.vat ?? 0) : 0;
+      const total = existing ? (existing.total ?? 0) : 0;
+      const status = existing ? existing.status : 'pending';
+      const refCode = existing ? (existing.refCode || '') : '';
+      const note = existing ? (existing.note || '') : '';
+      const hasAttachment = existing ? !!existing.hasAttachment : false;
+      const attachmentName = existing ? (existing.attachmentName || '') : '';
+
+      pendingInvoiceAttachment = { changed: false, dataUrl: null, name: attachmentName };
+
+      openModal(`
+        <form id="invoiceForm" onsubmit="submitInvoiceForm(event, '${existing ? existing.id : ''}')" class="space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold">${existing ? 'تعديل فاتورة مورد' : 'تسجيل فاتورة مورد'}</h2>
+            <button type="button" onclick="closeModal()" class="text-xs text-[var(--muted-foreground)] px-2 py-1">إلغاء</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-[var(--muted-foreground)]">الموقع</label>
+              <select name="siteId" onchange="handleInvoiceSiteChange(this.value)"
+                class="w-full h-10 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]">
+                ${state.sites.map((s) => `<option value="${s.id}" ${s.id === siteId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-[var(--muted-foreground)]">المورد</label>
+              <select id="invoiceSupplierSelect" name="supplierId" required
+                class="w-full h-10 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]">
+                ${siteSuppliers.length
+                  ? siteSuppliers.map((s) => `<option value="${s.id}" ${s.id === supplierId ? 'selected' : ''}>${esc(s.name)} (${esc(getCategoryMeta(s.category).label)})</option>`).join('')
+                  : `<option value="">لا يوجد موردين بهذا الموقع</option>`}
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-[var(--muted-foreground)]">رقم الفاتورة</label>
+              <input name="number" required value="${esc(number)}" placeholder="مثال: INV-2405"
+                class="w-full h-10 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-[var(--muted-foreground)]">تاريخ الفاتورة</label>
+              <input name="date" type="date" required value="${esc(date)}"
+                class="w-full h-10 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label class="text-xs font-semibold text-[var(--muted-foreground)]">المبلغ قبل الضريبة</label>
+                <input id="invSubtotal" name="subtotal" type="number" step="0.01" min="0" required value="${subtotal !== '' ? esc(subtotal) : ''}" oninput="recalcInvoiceTotal()" placeholder="0.00"
+                  class="w-full h-9 px-3 rounded-lg bg-[var(--card)] border border-[var(--border)] text-sm tabular-nums focus:outline-none focus:border-[var(--primary)]" />
+              </div>
+              <div class="space-y-1">
+                <label class="text-xs font-semibold text-[var(--muted-foreground)]">قيمة الضريبة (VAT)</label>
+                <input id="invVat" name="vat" type="number" step="0.01" min="0" value="${Number(vat).toFixed(2).replace(/\.00$/, '')}" oninput="recalcInvoiceTotal(true)" ${vatAuto ? 'readonly' : ''} placeholder="0.00"
+                  class="w-full h-9 px-3 rounded-lg bg-[var(--card)] border border-[var(--border)] text-sm tabular-nums focus:outline-none focus:border-[var(--primary)] ${vatAuto ? 'opacity-75' : ''}" />
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <label class="flex items-center gap-2 cursor-pointer font-medium">
+                <input id="invVatAuto" name="vatAuto" type="checkbox" ${vatAuto ? 'checked' : ''} onchange="recalcInvoiceTotal()" class="accent-[var(--primary)] w-4 h-4" />
+                حساب ضريبة 15% تلقائياً
+              </label>
+              <div class="font-extrabold text-sm tabular-nums text-[var(--foreground)]">
+                الإجمالي: <span id="invTotalReadout">${formatSAR(total)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-[var(--muted-foreground)]">حالة الإدخال على Oracle</label>
+              <select name="status" class="w-full h-10 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]">
+                <option value="pending" ${status !== 'entered' ? 'selected' : ''}>معلقة (لم تُدخل بعد)</option>
+                <option value="entered" ${status === 'entered' ? 'selected' : ''}>تم الإدخال على Oracle</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-[var(--muted-foreground)]">مرجع / رقم القيد (اختياري)</label>
+              <input name="refCode" value="${esc(refCode)}" placeholder="مثال: OR-8851 أو ملف-01"
+                class="w-full h-10 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-[var(--muted-foreground)]">الأصناف / ملاحظة (اختياري)</label>
+            <textarea name="note" rows="2" placeholder="مثال: طماطم، بطاطس، أو سبب تعليق الفاتورة..."
+              class="w-full p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]">${esc(note)}</textarea>
+          </div>
+
+          <!-- Optional Photo Attachment -->
+          <div class="space-y-2 p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-xs font-semibold text-[var(--muted-foreground)]">صورة الفاتورة (اختياري — تُحفظ على جهازك)</label>
+              <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold shrink-0">
+                ${hasAttachment ? 'تغيير الصورة' : 'التقاط / رفع صورة'}
+                <input type="file" accept="image/*" class="hidden" onchange="handleInvoiceImageSelect(event)" />
+              </label>
+            </div>
+            <div id="invAttachmentPreviewBox" class="${hasAttachment ? '' : 'hidden'} flex items-center justify-between gap-2 pt-1">
+              <span id="invAttachmentLabel" class="text-xs text-[var(--primary)] font-medium truncate">
+                ${hasAttachment ? `مرفق محفوظ: ${esc(attachmentName || 'صورة الفاتورة')}` : ''}
+              </span>
+              <div class="flex items-center gap-2 shrink-0">
+                ${hasAttachment && existing ? `<button type="button" onclick="openAttachmentPreview('${existing.id}')" class="text-xs font-bold text-[var(--primary)] underline">معاينة</button>` : ''}
+                <button type="button" onclick="removePendingInvoiceImage()" class="text-xs font-bold text-[var(--error)]">إزالة</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="submit" class="flex-1 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold">
+              ${existing ? 'حفظ التعديلات' : 'حفظ الفاتورة'}
+            </button>
+            ${existing ? `
+              <button type="button" onclick="deleteInvoice('${existing.id}')"
+                class="h-10 px-4 rounded-xl tint-error text-xs font-bold">حذف</button>
+            ` : ''}
+          </div>
+        </form>`);
+    }
+
+    function handleInvoiceSiteChange(newSiteId) {
+      const sel = document.getElementById('invoiceSupplierSelect');
+      if (!sel) return;
+      const list = (state.suppliers || []).filter((s) => s.siteId === newSiteId);
+      sel.innerHTML = list.length
+        ? list.map((s) => `<option value="${s.id}">${esc(s.name)} (${esc(getCategoryMeta(s.category).label)})</option>`).join('')
+        : `<option value="">لا يوجد موردين بهذا الموقع</option>`;
+    }
+
+    function recalcInvoiceTotal(manualVat = false) {
+      const subEl = document.getElementById('invSubtotal');
+      const vatEl = document.getElementById('invVat');
+      const autoEl = document.getElementById('invVatAuto');
+      const outEl = document.getElementById('invTotalReadout');
+      if (!subEl || !vatEl || !autoEl || !outEl) return;
+
+      const sub = Math.max(0, parseFloat(subEl.value) || 0);
+      if (manualVat) {
+        autoEl.checked = false;
+      }
+      if (autoEl.checked) {
+        vatEl.readOnly = true;
+        vatEl.classList.add('opacity-75');
+        const v = Math.round(sub * 0.15 * 100) / 100;
+        vatEl.value = v ? String(v) : '0';
+      } else {
+        vatEl.readOnly = false;
+        vatEl.classList.remove('opacity-75');
+      }
+      const vatVal = Math.max(0, parseFloat(vatEl.value) || 0);
+      const total = Math.round((sub + vatVal) * 100) / 100;
+      outEl.textContent = formatSAR(total);
+    }
+
+    async function handleInvoiceImageSelect(event) {
+      const file = event.target.files?.[0];
+      event.target.value = '';
+      if (!file) return;
+      const label = document.getElementById('invAttachmentLabel');
+      const box = document.getElementById('invAttachmentPreviewBox');
+      if (box) box.classList.remove('hidden');
+      if (label) label.textContent = 'جاري تجهيز وضغط الصورة...';
+      try {
+        const dataUrl = await compressImageFile(file, 1000, 0.65);
+        pendingInvoiceAttachment = { changed: true, dataUrl, name: file.name || 'صورة الفاتورة' };
+        if (label) label.textContent = `جاهز للحفظ: ${pendingInvoiceAttachment.name}`;
+      } catch {
+        pendingInvoiceAttachment = { changed: false, dataUrl: null, name: '' };
+        if (label) label.textContent = 'تعذّر قراءة الصورة';
+      }
+    }
+
+    function removePendingInvoiceImage() {
+      pendingInvoiceAttachment = { changed: true, dataUrl: null, name: '' };
+      const box = document.getElementById('invAttachmentPreviewBox');
+      if (box) box.classList.add('hidden');
+    }
+
+    async function submitInvoiceForm(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const siteId = String(fd.get('siteId') || '');
+      const supplierId = String(fd.get('supplierId') || '');
+      if (!supplierId) {
+        showToast('أضف مورداً لهذا الموقع أولاً');
+        return;
+      }
+      const number = String(fd.get('number') || '').trim();
+      const date = String(fd.get('date') || todayKey());
+      const subtotal = Math.round((Math.max(0, parseFloat(String(fd.get('subtotal') || '0')) || 0)) * 100) / 100;
+      const vatAuto = fd.get('vatAuto') === 'on';
+      const vat = vatAuto
+        ? Math.round(subtotal * 0.15 * 100) / 100
+        : Math.round((Math.max(0, parseFloat(String(fd.get('vat') || '0')) || 0)) * 100) / 100;
+      const total = Math.round((subtotal + vat) * 100) / 100;
+      const status = String(fd.get('status') || 'pending');
+      const refCode = String(fd.get('refCode') || '').trim();
+      const note = String(fd.get('note') || '').trim();
+
+      if (!Array.isArray(state.invoices)) state.invoices = [];
+
+      let targetId = id;
+      let existing = id ? state.invoices.find((i) => i.id === id) : null;
+      if (existing) {
+        existing.siteId = siteId;
+        existing.supplierId = supplierId;
+        existing.number = number;
+        existing.date = date;
+        existing.subtotal = subtotal;
+        existing.vat = vat;
+        existing.vatAuto = vatAuto;
+        existing.total = total;
+        existing.status = status;
+        existing.refCode = refCode;
+        existing.note = note;
+      } else {
+        targetId = uid('inv');
+        existing = {
+          id: targetId,
+          siteId,
+          supplierId,
+          number,
+          date,
+          subtotal,
+          vat,
+          vatAuto,
+          total,
+          status,
+          refCode,
+          note,
+          hasAttachment: false,
+          attachmentName: '',
+          createdAt: new Date().toISOString(),
+        };
+        state.invoices.unshift(existing);
+      }
+
+      if (pendingInvoiceAttachment.changed) {
+        if (pendingInvoiceAttachment.dataUrl) {
+          const persisted = await saveInvoiceImage(targetId, pendingInvoiceAttachment.dataUrl);
+          existing.hasAttachment = true;
+          existing.attachmentName = pendingInvoiceAttachment.name;
+          if (!persisted) {
+            showToast('حُفظت الفاتورة (الصورة مؤقتة فقط في هذه الجلسة)');
+          }
+        } else {
+          await deleteInvoiceImage(targetId);
+          existing.hasAttachment = false;
+          existing.attachmentName = '';
+        }
+      }
+
+      state.isDemo = false;
+      saveState();
+      closeModal();
+      ui.selectedSiteId = siteId;
+      ui.tab = 'sites';
+      ui.siteDetailTab = 'suppliers';
+      render();
+      showToast(id ? 'تم تعديل الفاتورة' : 'تم حفظ الفاتورة بنجاح');
+    }
+
+    function deleteInvoice(id) {
+      deleteInvoiceImage(id);
+      state.invoices = (state.invoices || []).filter((i) => i.id !== id);
+      saveState();
+      closeModal();
+      render();
+      showToast('تم حذف الفاتورة');
+    }
+
+    async function openAttachmentPreview(invoiceId) {
+      const inv = (state.invoices || []).find((i) => i.id === invoiceId);
+      if (!inv) return;
+      const sup = getSupplier(inv.supplierId);
+      openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="min-w-0">
+              <h2 class="text-sm font-bold truncate">فاتورة #${esc(inv.number)}</h2>
+              <p class="text-xs text-[var(--muted-foreground)] truncate">${sup ? esc(sup.name) + ' • ' : ''}${formatInvoiceDate(inv.date)}</p>
+            </div>
+            <button type="button" onclick="closeModal()" class="text-xs text-[var(--muted-foreground)] px-2 py-1">إغلاق</button>
+          </div>
+          <div id="previewImgWrap" class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-4 text-center text-xs text-[var(--muted-foreground)]">
+            جاري تحميل الصورة...
+          </div>
+        </div>`);
+
+      const dataUrl = await getInvoiceImage(invoiceId);
+      const wrap = document.getElementById('previewImgWrap');
+      if (!wrap) return;
+      if (!dataUrl) {
+        wrap.innerHTML = 'تعذّر العثور على الصورة المحفوظة على هذا الجهاز (قد تكون حُفظت في متصفح أو جهاز آخر).';
+        return;
+      }
+      wrap.className = 'space-y-2.5';
+      wrap.innerHTML = `
+        <img src="${dataUrl}" alt="صورة الفاتورة" class="w-full max-h-[60vh] object-contain rounded-xl border border-[var(--border)] bg-[var(--background)]" />
+        <a href="${dataUrl}" download="invoice-${esc(inv.number)}.jpg"
+          class="inline-flex items-center justify-center w-full h-9 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold">
+          تنزيل الصورة
+        </a>`;
+    }
+
+    // ---- Task Modal ----
+    function openTaskModal(taskId = null, defaults = {}) {
+      if (state.sites.length === 0) {
+        openSiteModal(null, 'أضف أول موقع أولاً عشان تربط المهمة به:');
+        return;
+      }
+      const existing = taskId ? state.tasks.find((t) => t.id === taskId) : null;
+      const title = existing ? existing.title : '';
+      const siteId = existing ? existing.siteId : (defaults.siteId || state.sites[0].id);
+      const frequency = existing ? existing.frequency : (defaults.frequency || 'daily');
+      const priority = existing ? existing.priority : 'normal';
+      const note = existing ? (existing.note || '') : '';
+
+      openModal(`
+        <form onsubmit="submitTaskForm(event, '${existing ? existing.id : ''}')" class="space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold">${existing ? 'تعديل المهمة' : 'مهمة جديدة'}</h2>
+            <button type="button" onclick="closeModal()" class="text-xs text-[var(--muted-foreground)] px-2 py-1">إلغاء</button>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-[var(--muted-foreground)]">عنوان المهمة</label>
+            <input name="title" required value="${esc(title)}" placeholder="مثال: إدخال فواتير المشتريات على Oracle"
+              class="w-full h-10 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-[var(--muted-foreground)]">الموقع</label>
+              <select name="siteId" class="w-full h-10 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]">
+                ${state.sites.map((s) => `<option value="${s.id}" ${s.id === siteId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-[var(--muted-foreground)]">التكرار</label>
+              <select name="frequency" class="w-full h-10 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]">
+                <option value="daily" ${frequency === 'daily' ? 'selected' : ''}>يومية</option>
+                <option value="monthly" ${frequency === 'monthly' ? 'selected' : ''}>شهرية</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-[var(--muted-foreground)]">الأولوية</label>
+            <select name="priority" class="w-full h-10 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]">
+              <option value="normal" ${priority === 'normal' ? 'selected' : ''}>عادي</option>
+              <option value="high" ${priority === 'high' ? 'selected' : ''}>مهم</option>
+              <option value="urgent" ${priority === 'urgent' ? 'selected' : ''}>عاجل</option>
+            </select>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-[var(--muted-foreground)]">ملاحظة إضافية (اختياري)</label>
+            <textarea name="note" rows="2" placeholder="أي تفصيلة تساعدك وقت التنفيذ..."
+              class="w-full p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]">${esc(note)}</textarea>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="submit" class="flex-1 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold">
+              ${existing ? 'حفظ التعديلات' : 'إضافة المهمة'}
+            </button>
+            ${existing ? `
+              <button type="button" onclick="deleteTask('${existing.id}')"
+                class="h-10 px-4 rounded-xl tint-error text-xs font-bold">حذف</button>
+            ` : ''}
+          </div>
+        </form>`);
+    }
+
+    function submitTaskForm(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const title = String(fd.get('title') || '').trim();
+      if (!title) return;
+      const siteId = String(fd.get('siteId'));
+      const frequency = String(fd.get('frequency'));
+      const priority = String(fd.get('priority'));
+      const note = String(fd.get('note') || '').trim();
+
+      if (id) {
+        const t = state.tasks.find((x) => x.id === id);
+        if (t) { t.title = title; t.siteId = siteId; t.frequency = frequency; t.priority = priority; t.note = note; }
+        showToast('تم تعديل المهمة');
+      } else {
+        state.tasks.unshift({
+          id: uid('task'),
+          siteId,
+          title,
+          frequency,
+          priority,
+          done: false,
+          note,
+          createdAt: new Date().toISOString(),
+        });
+        showToast('تمت إضافة المهمة');
+      }
+      state.isDemo = false;
+      saveState();
+      closeModal();
+      render();
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter((t) => t.id !== id);
+      saveState();
+      closeModal();
+      render();
+      showToast('تم حذف المهمة');
+    }
+
+    // ---- Note Modal ----
+    function openNoteModal(noteId = null, defaults = {}) {
+      const existing = noteId ? state.notes.find((n) => n.id === noteId) : null;
+      const title = existing ? existing.title : '';
+      const body = existing ? existing.body : '';
+      const siteId = existing ? existing.siteId : (defaults.siteId || 'general');
+      const pinned = existing ? !!existing.pinned : false;
+
+      openModal(`
+        <form onsubmit="submitNoteForm(event, '${existing ? existing.id : ''}')" class="space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold">${existing ? 'تعديل الملاحظة' : 'ملاحظة جديدة'}</h2>
+            <button type="button" onclick="closeModal()" class="text-xs text-[var(--muted-foreground)] px-2 py-1">إلغاء</button>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-[var(--muted-foreground)]">العنوان</label>
+            <input name="title" required value="${esc(title)}" placeholder="مثال: خطوة جديدة في Oracle أو تذكير"
+              class="w-full h-10 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-[var(--muted-foreground)]">الموقع المرتبط</label>
+            <select name="siteId" class="w-full h-10 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]">
+              <option value="general" ${siteId === 'general' ? 'selected' : ''}>عام / Oracle</option>
+              ${state.sites.map((s) => `<option value="${s.id}" ${s.id === siteId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-[var(--muted-foreground)]">المحتوى</label>
+            <textarea name="body" rows="5" required placeholder="اكتب ملاحظتك هنا..."
+              class="w-full p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm leading-relaxed focus:outline-none focus:border-[var(--primary)]">${esc(body)}</textarea>
+          </div>
+
+          <label class="flex items-center gap-2 text-xs font-medium cursor-pointer">
+            <input type="checkbox" name="pinned" ${pinned ? 'checked' : ''} class="accent-[var(--primary)] w-4 h-4" />
+            تثبيت الملاحظة أعلى القائمة
+          </label>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="submit" class="flex-1 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold">
+              ${existing ? 'حفظ التعديلات' : 'حفظ الملاحظة'}
+            </button>
+            ${existing ? `
+              <button type="button" onclick="deleteNote('${existing.id}')"
+                class="h-10 px-4 rounded-xl tint-error text-xs font-bold">حذف</button>
+            ` : ''}
+          </div>
+        </form>`);
+    }
+
+    function submitNoteForm(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const title = String(fd.get('title') || '').trim();
+      const body = String(fd.get('body') || '').trim();
+      if (!title || !body) return;
+      const siteId = String(fd.get('siteId') || 'general');
+      const pinned = fd.get('pinned') === 'on';
+      const now = new Date().toISOString();
+
+      if (id) {
+        const n = state.notes.find((x) => x.id === id);
+        if (n) { n.title = title; n.body = body; n.siteId = siteId; n.pinned = pinned; n.updatedAt = now; }
+        showToast('تم حفظ الملاحظة');
+      } else {
+        state.notes.unshift({ id: uid('note'), siteId, title, body, pinned, updatedAt: now });
+        showToast('تمت إضافة الملاحظة');
+      }
+      state.isDemo = false;
+      saveState();
+      closeModal();
+      render();
+    }
+
+    function deleteNote(id) {
+      state.notes = state.notes.filter((n) => n.id !== id);
+      saveState();
+      closeModal();
+      render();
+      showToast('تم حذف الملاحظة');
+    }
+
+    // ---- Site Modal ----
+    function openSiteModal(siteId = null, helperText = '') {
+      const existing = siteId ? getSite(siteId) : null;
+      const name = existing ? existing.name : '';
+      const code = existing ? (existing.code || '') : '';
+      const desc = existing ? (existing.desc || '') : '';
+      const color = existing ? existing.color : SITE_COLORS[state.sites.length % SITE_COLORS.length].id;
+
+      openModal(`
+        <form onsubmit="submitSiteForm(event, '${existing ? existing.id : ''}')" class="space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold">${existing ? 'تعديل الموقع' : 'إضافة موقع جديد'}</h2>
+            <button type="button" onclick="closeModal()" class="text-xs text-[var(--muted-foreground)] px-2 py-1">إلغاء</button>
+          </div>
+          ${helperText ? `<p class="text-xs text-[var(--warning)] tint-warning px-3 py-2 rounded-xl">${esc(helperText)}</p>` : ''}
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-[var(--muted-foreground)]">اسم الموقع / الفرع</label>
+            <input name="name" required value="${esc(name)}" placeholder="مثال: فرع الرياض - المقر الرئيسي"
+              class="w-full h-10 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-[var(--muted-foreground)]">كود الموقع (اختياري)</label>
+            <input name="code" value="${esc(code)}" placeholder="مثال: RUH-01"
+              class="w-full h-10 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-[var(--muted-foreground)]">وصف مختصر (اختياري)</label>
+            <input name="desc" value="${esc(desc)}" placeholder="مثال: فواتير ومطابقات يومية"
+              class="w-full h-10 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold text-[var(--muted-foreground)]">لون تمييز الموقع</label>
+            <div class="flex items-center gap-2.5">
+              ${SITE_COLORS.map((c) => `
+                <label class="cursor-pointer">
+                  <input type="radio" name="color" value="${c.id}" ${c.id === color ? 'checked' : ''} class="sr-only peer" />
+                  <span class="w-8 h-8 rounded-full block border-2 border-transparent peer-checked:border-[var(--foreground)] peer-checked:scale-110 transition" style="background:${c.css}"></span>
+                </label>`).join('')}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="submit" class="flex-1 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold">
+              ${existing ? 'حفظ التعديلات' : 'إضافة الموقع'}
+            </button>
+            ${existing ? `
+              <button type="button" onclick="confirmDeleteSite('${existing.id}')"
+                class="h-10 px-4 rounded-xl tint-error text-xs font-bold">حذف</button>
+            ` : ''}
+          </div>
+        </form>`);
+    }
+
+    function submitSiteForm(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = String(fd.get('name') || '').trim();
+      if (!name) return;
+      const code = String(fd.get('code') || '').trim();
+      const desc = String(fd.get('desc') || '').trim();
+      const color = String(fd.get('color') || 'c1');
+
+      if (id) {
+        const s = getSite(id);
+        if (s) { s.name = name; s.code = code; s.desc = desc; s.color = color; }
+        showToast('تم تعديل الموقع');
+      } else {
+        state.sites.push({ id: uid('site'), name, code, desc, color });
+        showToast('تمت إضافة الموقع');
+      }
+      state.isDemo = false;
+      saveState();
+      closeModal();
+      render();
+    }
+
+    function confirmDeleteSite(siteId) {
+      const site = getSite(siteId);
+      if (!site) return;
+      const tasksCount = state.tasks.filter((t) => t.siteId === siteId).length;
+      const supCount = (state.suppliers || []).filter((s) => s.siteId === siteId).length;
+      const invCount = (state.invoices || []).filter((i) => i.siteId === siteId).length;
+      openModal(`
+        <div class="space-y-4">
+          <h2 class="text-base font-bold text-[var(--error)]">حذف موقع "${esc(site.name)}"؟</h2>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            سيتم حذف الموقع وكل المهام المرتبطة به (${tasksCount} مهام) والموردين (${supCount}) والفواتير (${invCount}). الملاحظات المرتبطة به ستتحول تلقائياً إلى "عام / Oracle" حتى لا تضيع.
+          </p>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="deleteSite('${siteId}')" class="flex-1 h-10 rounded-xl bg-[var(--error)] text-[var(--primary-foreground)] text-sm font-bold">نعم، احذف الموقع</button>
+            <button type="button" onclick="closeModal()" class="h-10 px-4 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold">إلغاء</button>
+          </div>
+        </div>`);
+    }
+
+    function deleteSite(siteId) {
+      (state.invoices || []).filter((i) => i.siteId === siteId && i.hasAttachment).forEach((i) => deleteInvoiceImage(i.id));
+      state.sites = state.sites.filter((s) => s.id !== siteId);
+      state.tasks = state.tasks.filter((t) => t.siteId !== siteId);
+      state.suppliers = (state.suppliers || []).filter((s) => s.siteId !== siteId);
+      state.invoices = (state.invoices || []).filter((i) => i.siteId !== siteId);
+      state.notes.forEach((n) => { if (n.siteId === siteId) n.siteId = 'general'; });
+      if (ui.selectedSiteId === siteId) ui.selectedSiteId = null;
+      if (ui.taskSiteFilter === siteId) ui.taskSiteFilter = 'all';
+      if (ui.noteSiteFilter === siteId) ui.noteSiteFilter = 'all';
+      ui.siteSupplierFilter = 'all';
+      saveState();
+      closeModal();
+      render();
+      showToast('تم حذف الموقع');
+    }
+
+    // ---- Reset Tasks Confirmation ----
+    function confirmResetTasks(freq) {
+      const label = freq === 'daily' ? 'اليومية' : 'الشهرية';
+      const scopeLabel = ui.taskSiteFilter !== 'all' && getSite(ui.taskSiteFilter)
+        ? `في موقع "${getSite(ui.taskSiteFilter).name}"`
+        : 'في جميع المواقع';
+      openModal(`
+        <div class="space-y-4">
+          <h2 class="text-base font-bold">بداية ${freq === 'daily' ? 'يوم' : 'شهر'} جديد؟</h2>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            سيتم إلغاء علامة الإنجاز عن المهام ${label} ${scopeLabel} لتبدأ المتابعة من 0% مع الاحتفاظ بأسماء المهام كما هي.
+          </p>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="resetTasks('${freq}')" class="flex-1 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold">تأكيد إعادة الضبط</button>
+            <button type="button" onclick="closeModal()" class="h-10 px-4 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold">إلغاء</button>
+          </div>
+        </div>`);
+    }
+
+    function resetTasks(freq) {
+      state.tasks.forEach((t) => {
+        if (t.frequency === freq && (ui.taskSiteFilter === 'all' || t.siteId === ui.taskSiteFilter)) {
+          t.done = false;
+        }
+      });
+      if (freq === 'daily') state.lastDailyReset = todayKey();
+      else state.lastMonthlyReset = monthKey();
+      saveState();
+      closeModal();
+      render();
+      showToast(`تمت إعادة ضبط المهام ${freq === 'daily' ? 'اليومية' : 'الشهرية'}`);
+    }
+
+    // ---- Clear Demo Data ----
+    function confirmClearDemo() {
+      openModal(`
+        <div class="space-y-4">
+          <h2 class="text-base font-bold">مسح البيانات التجريبية؟</h2>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            هيتم تفريغ المواقع والمهام والموردين والفواتير والملاحظات عشان تبدأ تسجّل شغلك الحقيقي من الصفر.
+          </p>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="clearAllData()" class="flex-1 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold">ابدأ فاضي</button>
+            <button type="button" onclick="closeModal()" class="h-10 px-4 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold">إلغاء</button>
+          </div>
+        </div>`);
+    }
+
+    function clearAllData() {
+      clearAllInvoiceImages();
+      state.sites = [];
+      state.tasks = [];
+      state.notes = [];
+      state.suppliers = [];
+      state.invoices = [];
+      state.isDemo = false;
+      ui.selectedSiteId = null;
+      ui.taskSiteFilter = 'all';
+      ui.noteSiteFilter = 'all';
+      ui.siteSupplierFilter = 'all';
+      ui.siteInvoiceStatus = 'all';
+      ui.siteInvoiceSearch = '';
+      saveState();
+      closeModal();
+      render();
+      showToast('التطبيق جاهز لبياناتك');
+    }
+
+    // ---- Settings & Backup Modal ----
+    function openSettingsModal() {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold">الإعدادات والنسخ الاحتياطي</h2>
+            <button type="button" onclick="closeModal()" class="text-xs text-[var(--muted-foreground)] px-2 py-1">إغلاق</button>
+          </div>
+
+          <form onsubmit="saveUserName(event)" class="space-y-2">
+            <label class="text-xs font-semibold text-[var(--muted-foreground)]">الاسم الظاهر في الواجهة</label>
+            <div class="flex items-center gap-2">
+              <input name="userName" value="${esc(state.userName || '')}" placeholder="مثال: محمد الجمال"
+                class="flex-1 h-10 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+              <button type="submit" class="h-10 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold shrink-0">حفظ</button>
+            </div>
+          </form>
+
+          <div class="border-t border-[var(--border)] pt-3 space-y-2">
+            <h3 class="text-xs font-bold text-[var(--muted-foreground)]">المظهر</h3>
+            <div class="grid grid-cols-3 gap-1.5">
+              ${[
+                { id: 'auto', label: 'تلقائي' },
+                { id: 'light', label: 'فاتح' },
+                { id: 'dark', label: 'داكن' },
+              ].map((th) => `
+                <button type="button" onclick="setThemeMode('${th.id}');openSettingsModal()"
+                  class="h-9 rounded-xl text-xs font-bold border transition ${currentThemeMode() === th.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]'}">
+                  ${th.label}
+                </button>`).join('')}
+            </div>
+          </div>
+
+          <div class="border-t border-[var(--border)] pt-3 space-y-2">
+            <h3 class="text-xs font-bold text-[var(--muted-foreground)]">تثبيت التطبيق على الموبايل</h3>
+            ${deferredInstallPrompt ? `
+              <button type="button" onclick="triggerInstallPrompt()"
+                class="w-full h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">
+                تثبيت التطبيق الآن
+              </button>
+            ` : isRunningStandalone() ? `
+              <p class="text-xs text-[var(--success)] font-medium">التطبيق مثبّت ويعمل كـ App مستقل بدون إنترنت.</p>
+            ` : `
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                • <strong>Android (Chrome):</strong> افتح القائمة ⋮ ثم اختر <strong>إضافة إلى الشاشة الرئيسية / تثبيت التطبيق</strong>.<br/>
+                • <strong>iPhone (Safari):</strong> اضغط زر المشاركة ثم <strong>إضافة إلى الشاشة الرئيسية</strong>.
+              </p>
+            `}
+          </div>
+
+          <div class="border-t border-[var(--border)] pt-3 space-y-2">
+            <h3 class="text-xs font-bold text-[var(--muted-foreground)]">حفظ ونقل البيانات</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              كل بياناتك (المواقع، المهام، الموردين، الفواتير، الملاحظات) محفوظة تلقائياً على هذا الجهاز. يمكنك تنزيل نسخة احتياطية كملف JSON أو استرجاعها في أي وقت. صور الفواتير تُحفظ محلياً داخل المتصفح.
+            </p>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="exportBackup()"
+                class="h-10 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold">تنزيل نسخة احتياطية</button>
+              <button type="button" onclick="document.getElementById('importFileInput').click()"
+                class="h-10 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs font-bold">استرجاع نسخة</button>
+            </div>
+          </div>
+
+          <div class="border-t border-[var(--border)] pt-3 grid grid-cols-2 gap-2">
+            <button type="button" onclick="confirmResetTasks('daily')"
+              class="h-9 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--foreground)]">إعادة ضبط اليومي</button>
+            <button type="button" onclick="confirmResetTasks('monthly')"
+              class="h-9 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--foreground)]">إعادة ضبط الشهري</button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button type="button" onclick="confirmClearDemo()" class="text-xs font-semibold text-[var(--error)]">مسح كل البيانات</button>
+            <button type="button" onclick="restoreDemoData()" class="text-xs font-semibold text-[var(--muted-foreground)]">تحميل بيانات تجريبية</button>
+          </div>
+        </div>`);
+    }
+
+    function saveUserName(e) {
+      e.preventDefault();
+      state.userName = String(new FormData(e.target).get('userName') || '').trim();
+      saveState();
+      updateNav();
+      showToast('تم تحديث الاسم');
+    }
+
+    function exportBackup() {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `my-work-backup-${todayKey()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('تم تنزيل النسخة الاحتياطية');
+      } catch {
+        showToast('تعذّر تنزيل الملف');
+      }
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files?.[0];
+      event.target.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!parsed || !Array.isArray(parsed.sites) || !Array.isArray(parsed.tasks) || !Array.isArray(parsed.notes)) {
+            showToast('الملف غير صالح للاسترجاع');
+            return;
+          }
+          if (!Array.isArray(parsed.suppliers)) parsed.suppliers = [];
+          if (!Array.isArray(parsed.invoices)) parsed.invoices = [];
+          state = parsed;
+          state.isDemo = false;
+          ui.selectedSiteId = null;
+          ui.taskSiteFilter = 'all';
+          ui.noteSiteFilter = 'all';
+          ui.siteSupplierFilter = 'all';
+          ui.siteInvoiceStatus = 'all';
+          ui.siteInvoiceSearch = '';
+          saveState();
+          closeModal();
+          render();
+          showToast('تم استرجاع النسخة الاحتياطية');
+        } catch {
+          showToast('تعذّر قراءة ملف النسخة الاحتياطية');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function restoreDemoData() {
+      clearAllInvoiceImages();
+      state = getDefaultState();
+      ui.selectedSiteId = null;
+      ui.taskSiteFilter = 'all';
+      ui.noteSiteFilter = 'all';
+      ui.siteSupplierFilter = 'all';
+      ui.siteInvoiceStatus = 'all';
+      ui.siteInvoiceSearch = '';
+      saveState();
+      closeModal();
+      render();
+      showToast('تم تحميل البيانات التجريبية');
+    }
+
+    // =========================================================================
+    // PWA: Theme, Install Prompt & Service Worker
+    // =========================================================================
+    const THEME_KEY = 'musaadi_theme_v1';
+    const INSTALL_DISMISSED_KEY = 'musaadi_install_dismissed_v1';
+    let deferredInstallPrompt = null;
+
+    function currentThemeMode() {
+      try {
+        return localStorage.getItem(THEME_KEY) || 'auto';
+      } catch {
+        return 'auto';
+      }
+    }
+
+    function applyThemeMode(mode) {
+      const safe = (mode === 'light' || mode === 'dark') ? mode : 'auto';
+      document.documentElement.setAttribute('data-theme', safe);
+      const meta = document.getElementById('themeColorMeta');
+      if (meta) {
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = safe === 'dark' || (safe === 'auto' && prefersDark);
+        meta.setAttribute('content', isDark ? '#0b1220' : '#0f766e');
+      }
+    }
+
+    function setThemeMode(mode) {
+      try {
+        localStorage.setItem(THEME_KEY, mode);
+      } catch {}
+      applyThemeMode(mode);
+    }
+
+    function isRunningStandalone() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    function isInstallBannerDismissed() {
+      try {
+        return localStorage.getItem(INSTALL_DISMISSED_KEY) === '1';
+      } catch {
+        return false;
+      }
+    }
+
+    function dismissInstallBanner() {
+      try {
+        localStorage.setItem(INSTALL_DISMISSED_KEY, '1');
+      } catch {}
+      render();
+    }
+
+    function renderInstallBanner() {
+      if (!deferredInstallPrompt || isRunningStandalone() || isInstallBannerDismissed()) return '';
+      return `
+        <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl tint-primary border border-[var(--primary)] text-xs">
+          <div class="min-w-0">
+            <div class="font-bold text-[var(--primary)]">ثبّت "مساعدي" على موبايلك</div>
+            <div class="text-[var(--muted-foreground)]">هيفتح كـ App مستقل ويشتغل بدون إنترنت.</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="triggerInstallPrompt()" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">تثبيت</button>
+            <button type="button" onclick="dismissInstallBanner()" aria-label="إخفاء" class="px-1.5 py-1 text-[var(--muted-foreground)] font-bold">×</button>
+          </div>
+        </div>`;
+    }
+
+    async function triggerInstallPrompt() {
+      if (!deferredInstallPrompt) return;
+      try {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('تم تثبيت التطبيق بنجاح');
+        }
+      } catch {}
+      deferredInstallPrompt = null;
+      render();
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      render();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      showToast('تم تثبيت تطبيق مساعدي على الجهاز');
+      render();
+    });
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Boot
+    applyThemeMode(currentThemeMode());
+    render();
+  </script>
+</body>
+</html>
